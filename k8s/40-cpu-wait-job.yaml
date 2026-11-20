@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: map-cpu-wait
+  namespace: hh
+spec:
+  completionMode: Indexed
+  completions: 3
+  parallelism: 3
+  backoffLimit: 2
+  template:
+    metadata:
+      labels: {app: map-cpu-wait}
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: map
+          image: hh-skills:1.0
+          imagePullPolicy: IfNotPresent
+          args: ["k8s_map.py"]
+          env:
+            - {name: S3_ENDPOINT, value: "http://s3.hh.svc.cluster.local:9000"}
+            - {name: PARTS, value: "3"}
+            - {name: PARTIALS_PREFIX, value: "k8s/cpuwait"}
+          envFrom:
+            - secretRef: {name: s3-credentials}
+          resources:
+            requests: {cpu: "5", memory: 512Mi}
+            limits:   {cpu: "5", memory: 512Mi}

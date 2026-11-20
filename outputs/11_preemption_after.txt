@@ -1,0 +1,30 @@
+﻿PS C:\lab5k8s> kubectl get jobs -n hh background-low urgent-high
+NAME             STATUS     COMPLETIONS   DURATION   AGE
+background-low   Running    0/2           37s        37s
+urgent-high      Complete   1/1           23s        36s
+PS C:\lab5k8s> kubectl get pods -n hh -l "app in (background-low,urgent-high)" -o wide
+NAME                   READY   STATUS      RESTARTS   AGE   IP            NODE               NOMINATED NODE   READINESS GATES
+background-low-n6dsh   1/1     Running     0          38s   10.244.0.35   hh-control-plane   <none>           <none>
+background-low-zz8k8   1/1     Running     0          26s   10.244.0.38   hh-control-plane   <none>           <none>
+urgent-high-z9kvj      0/1     Completed   0          37s   10.244.0.37   hh-control-plane   <none>           <none>
+PS C:\lab5k8s> kubectl describe job -n hh background-low | Select-String "Pods Statuses|Priority"
+Pods Statuses:    2 Active (2 Ready) / 0 Succeeded / 1 Failed
+  Priority Class Name:  batch-low
+PS C:\lab5k8s> kubectl logs -n hh job/urgent-high | Select-String -NotMatch "^  map " | Select-Object -First 3
+[entrypoint] pod=urgent-high-z9kvj скрипт=mapreduce.py аргументы=['--workers', '4', '--chunk-mb', '32', '--no-upload'] предел памяти (memory.max)=1200 MiB
+s3://hh-lake/it_vacancies_2024.csv: 847,619,384 байт, сплитов: 26 по 32 МБ, map-воркеров: 4
+Строк: 229,388, вакансий аналитиков: 56,044
+PS C:\lab5k8s> kubectl logs -n hh job/urgent-high | Select-String "Топ-10: пары" -Context 0,10
+> Топ-10: пары навыков
+       3910  BPMN + UML
+       2974  BPMN + SQL
+       2750  Python + SQL
+       2688  SQL + UML
+       2568  Анализ данных + Аналитическое мышление
+       2453  SQL + Системный анализ
+       2285  Аналитическое мышление + Работа с большим объемом информации
+       2263  BPMN + Системный анализ
+       2090  SQL + Аналитическое мышление
+       2078  UML + Системный анализ
+PS C:\lab5k8s> kubectl logs -n hh job/urgent-high | Select-String "memory.peak"
+[entrypoint] код завершения 0, время 15.8 c, ПИК ПАМЯТИ КОНТЕЙНЕРА (memory.peak) = 1023 MiB

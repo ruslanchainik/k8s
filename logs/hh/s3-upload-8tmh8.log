@@ -1,0 +1,6 @@
+make_bucket: hh-lake
+Содержимое s3://hh-lake:
+                           PRE raw/
+2026-11-20 17:29:39  847619384 it_vacancies_2024.csv
+Total Objects: 10000
+   Total Size: 54984037

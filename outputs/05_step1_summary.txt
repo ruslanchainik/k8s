@@ -1,0 +1,15 @@
+﻿PS C:\lab5k8s> kubectl get jobs -n hh mapreduce-oom mapreduce-measure mapreduce-tuned
+NAME                STATUS     COMPLETIONS   DURATION   AGE
+mapreduce-oom       Failed     0/1           22m        22m
+mapreduce-measure   Complete   1/1           16s        21m
+mapreduce-tuned     Complete   1/1           24s        29s
+PS C:\lab5k8s> kubectl get pods -n hh -l app=mapreduce -o custom-columns="POD:.metadata.name,STATUS:.status.containerStatuses[0].state.terminated.reason,EXIT:.status.containerStatuses[0].state.terminated.exitCode,MEM_LIMIT:.spec.containers[0].resources.limits.memory"
+POD                       STATUS      EXIT   MEM_LIMIT
+mapreduce-measure-zfhjq   Completed   0      3Gi
+mapreduce-oom-qklwr       OOMKilled   137    256Mi
+mapreduce-tuned-bw5hn     Completed   0      1200Mi
+PS C:\lab5k8s> foreach ($j in "mapreduce-measure","mapreduce-tuned") { kubectl logs -n hh job/$j | Select-String "memory" }
+[entrypoint] pod=mapreduce-measure-zfhjq скрипт=mapreduce.py аргументы=['--workers', '4', '--chunk-mb', '32'] предел памяти (memory.max)=3072 MiB
+[entrypoint] код завершения 0, время 14.9 c, ПИК ПАМЯТИ КОНТЕЙНЕРА (memory.peak) = 1000 MiB
+[entrypoint] pod=mapreduce-tuned-bw5hn скрипт=mapreduce.py аргументы=['--workers', '4', '--chunk-mb', '32'] предел памяти (memory.max)=1200 MiB
+[entrypoint] код завершения 0, время 21.2 c, ПИК ПАМЯТИ КОНТЕЙНЕРА (memory.peak) = 1012 MiB

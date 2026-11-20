@@ -1,0 +1,31 @@
+﻿PS C:\lab5k8s> kubectl apply -f k8s/12-job-tuned.yaml
+job.batch/mapreduce-tuned created
+PS C:\lab5k8s> kubectl wait -n hh --for=condition=Complete job/mapreduce-tuned --timeout=600s
+job.batch/mapreduce-tuned condition met
+PS C:\lab5k8s> kubectl logs -n hh job/mapreduce-tuned | Select-String -NotMatch "^  map " | Select-Object -Last 26
+     3949  MS Excel
+
+Топ-10: пары навыков
+     3910  BPMN + UML
+     2974  BPMN + SQL
+     2750  Python + SQL
+     2688  SQL + UML
+     2568  Анализ данных + Аналитическое мышление
+     2453  SQL + Системный анализ
+     2285  Аналитическое мышление + Работа с большим объемом информации
+     2263  BPMN + Системный анализ
+     2090  SQL + Аналитическое мышление
+     2078  UML + Системный анализ
+
+Топ-10: тройки навыков
+     2206  BPMN + SQL + UML
+     1720  BPMN + UML + Системный анализ
+     1395  BPMN + REST + UML
+     1270  BPMN + SQL + Системный анализ
+     1241  SQL + UML + Системный анализ
+     1217  REST + SQL + UML
+     1189  BPMN + REST + SQL
+     1026  Анализ данных + Аналитическое мышление + Работа с большим объемом информации
+     1018  REST + SOAP + SQL
+      944  BPMN + UML + Бизнес-анализ
+[entrypoint] код завершения 0, время 21.2 c, ПИК ПАМЯТИ КОНТЕЙНЕРА (memory.peak) = 1012 MiB

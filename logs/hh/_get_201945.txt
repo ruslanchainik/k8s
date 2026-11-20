@@ -1,0 +1,9 @@
+NAME                          STATUS     COMPLETIONS   DURATION   AGE    CONTAINERS   IMAGES          SELECTOR
+job.batch/mapreduce-measure   Complete   1/1           16s        115s   mapreduce    hh-skills:1.0   batch.kubernetes.io/controller-uid=a423bf37-f827-4a6f-a3ec-75635c3c51fe
+job.batch/mapreduce-oom       Failed     0/1           2m9s       2m9s   mapreduce    hh-skills:1.0   batch.kubernetes.io/controller-uid=03036bda-fe4d-4220-8c9d-bcf6507d806b
+job.batch/mapreduce-tuned     Complete   1/1           17s        45s    mapreduce    hh-skills:1.0   batch.kubernetes.io/controller-uid=31065191-0f3a-4032-81b8-edc5511f23ac
+
+NAME                          READY   STATUS      RESTARTS   AGE    IP            NODE               NOMINATED NODE   READINESS GATES
+pod/mapreduce-measure-zfhjq   0/1     Completed   0          115s   10.244.0.8    hh-control-plane   <none>           <none>
+pod/mapreduce-oom-qklwr       0/1     OOMKilled   0          2m9s   10.244.0.7    hh-control-plane   <none>           <none>
+pod/mapreduce-tuned-4nz7r     0/1     Completed   0          45s    10.244.0.10   hh-control-plane   <none>           <none>

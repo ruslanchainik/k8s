@@ -1,0 +1,70 @@
+Name:               map-parts-quota
+Namespace:          quota-demo
+Selector:           batch.kubernetes.io/controller-uid=edacdb2d-9992-406c-a55a-0aabdebe92f4
+Labels:             app=map-parts-quota
+                    batch.kubernetes.io/controller-uid=edacdb2d-9992-406c-a55a-0aabdebe92f4
+                    batch.kubernetes.io/job-name=map-parts-quota
+                    controller-uid=edacdb2d-9992-406c-a55a-0aabdebe92f4
+                    job-name=map-parts-quota
+Annotations:        <none>
+Parallelism:        8
+Completions:        8
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2
+Start Time:         Fri, 20 Nov 2026 20:35:30 +0300
+Completed At:       Fri, 20 Nov 2026 20:35:49 +0300
+Duration:           19s
+Pods Statuses:      0 Active (0 Ready) / 8 Succeeded / 0 Failed
+Completed Indexes:  0-7
+Pod Template:
+  Labels:  app=map-parts-quota
+           batch.kubernetes.io/controller-uid=edacdb2d-9992-406c-a55a-0aabdebe92f4
+           batch.kubernetes.io/job-name=map-parts-quota
+           controller-uid=edacdb2d-9992-406c-a55a-0aabdebe92f4
+           job-name=map-parts-quota
+  Containers:
+   map:
+    Image:      hh-skills:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      k8s_map.py
+    Limits:
+      cpu:     1
+      memory:  256Mi
+    Requests:
+      cpu:     1
+      memory:  256Mi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:      http://s3.hh.svc.cluster.local:9000
+      PARTS:            8
+      PARTIALS_PREFIX:  k8s/quota
+    Mounts:             <none>
+  Volumes:              <none>
+  Node-Selectors:       <none>
+  Tolerations:          <none>
+Events:
+  Type     Reason            Age                From            Message
+  ----     ------            ----               ----            -------
+  Normal   SuccessfulCreate  42s                job-controller  Created pod: map-parts-quota-0-6g9g8
+  Normal   SuccessfulCreate  42s                job-controller  Created pod: map-parts-quota-2-m8zvj
+  Normal   SuccessfulCreate  42s                job-controller  Created pod: map-parts-quota-1-8fhjt
+  Warning  FailedCreate      42s                job-controller  Error creating: pods "map-parts-quota-6-n5hsb" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+  Warning  FailedCreate      42s                job-controller  Error creating: pods "map-parts-quota-3-vkt5k" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+  Warning  FailedCreate      42s                job-controller  Error creating: pods "map-parts-quota-4-wc27n" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+  Warning  FailedCreate      42s                job-controller  Error creating: pods "map-parts-quota-5-srrp8" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+  Warning  FailedCreate      41s                job-controller  Error creating: pods "map-parts-quota-3-zrq5q" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+  Warning  FailedCreate      39s                job-controller  Error creating: pods "map-parts-quota-3-v2mcz" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+  Warning  FailedCreate      38s                job-controller  Error creating: pods "map-parts-quota-3-vrdsq" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+  Warning  FailedCreate      37s                job-controller  Error creating: pods "map-parts-quota-3-wgtxb" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+  Warning  FailedCreate      37s                job-controller  Error creating: pods "map-parts-quota-3-mczpb" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+  Normal   SuccessfulCreate  36s                job-controller  Created pod: map-parts-quota-3-zrbqr
+  Normal   SuccessfulCreate  36s                job-controller  Created pod: map-parts-quota-5-6c2fk
+  Normal   SuccessfulCreate  36s                job-controller  Created pod: map-parts-quota-4-dfdqb
+  Warning  FailedCreate      30s (x5 over 36s)  job-controller  (combined from similar events): Error creating: pods "map-parts-quota-6-6m6lw" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+  Normal   SuccessfulCreate  29s                job-controller  Created pod: map-parts-quota-6-qhvmw
+  Normal   SuccessfulCreate  29s                job-controller  Created pod: map-parts-quota-7-cj9s6
+  Normal   Completed         23s                job-controller  Job completed

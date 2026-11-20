@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: background-low
+  namespace: hh
+spec:
+  completions: 2
+  parallelism: 2
+  backoffLimit: 6
+  template:
+    metadata:
+      labels: {app: background-low}
+    spec:
+      priorityClassName: batch-low
+      restartPolicy: Never
+      terminationGracePeriodSeconds: 5
+      containers:
+        - name: background
+          image: hh-skills:1.0
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-c"]
+          args:
+            - |
+              import socket, time
+              print("фоновая низкоприоритетная задача запущена на", socket.gethostname(), flush=True)
+              time.sleep(900)
+          resources:
+            requests: {cpu: "5", memory: 128Mi}
+            limits:   {cpu: "5", memory: 128Mi}

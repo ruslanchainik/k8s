@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\setmainfont[Ligatures=TeX]{Times New Roman}
+\setsansfont[Ligatures=TeX]{Arial}
+\setmonofont[Scale=0.88]{Consolas}
+\newfontfamily\cyrillicfont[Ligatures=TeX]{Times New Roman}
+\newfontfamily\cyrillicfontsf[Ligatures=TeX]{Arial}
+\newfontfamily\cyrillicfonttt[Scale=0.88]{Consolas}
+
+\usepackage[a4paper,left=20mm,right=15mm,top=18mm,bottom=20mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../screenshots/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=16pt,itemsep=2pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false}
+\titleformat{\section}{\large\bfseries\sffamily}{\thesection.}{0.5em}{}[\vspace{-4pt}\textcolor{blue!60!black}{\rule{\linewidth}{0.8pt}}]
+\titleformat{\subsection}{\normalsize\bfseries\sffamily}{\thesubsection.}{0.5em}{}
+\renewcommand{\arraystretch}{1.2}
+
+\newcommand{\codeus}{\textunderscore\allowbreak}
+\newcommand{\code}[1]{\texttt{\hyphenchar\font=`\-\relax\let\_\codeus #1}}
+\newcommand{\ok}[1]{\textcolor{green!45!black}{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{red!70!black}{\textbf{#1}}}
+\newcommand{\shot}[2]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=\linewidth]{#1}
+  \caption{#2}
+  \end{figure}}
+\newtcolorbox{note}[1][]{colback=blue!3,colframe=blue!35!black,boxrule=0.5pt,arc=1pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\begin{document}
+
+{\sffamily\bfseries\LARGE ДЗ 5. Управление ресурсами в Kubernetes\par}
+\vspace{4pt}
+{\small\color{black!70}
+Расчёт пар навыков из ДЗ~3 (MapReduce по вакансиям hh, вариант «аналитики») в Kubernetes: заявки и~пределы, OOMKilled и подбор предела
+по пику, S3 из ДЗ~2 внутри кластера, параллельные задачи по частям файла, ожидание при нехватке CPU, вытеснение по приоритету, квота.
+Код ДЗ~3: \code{github.com/ruslanchainik/MapReducehw}. Дата запусков: 20.11.2026.\par}
+
+\begin{note}[title={\sffamily\bfseries Итоги}]
+\begin{itemize}
+  \item Job с пределом 256Mi: \bad{OOMKilled}, код 137. С пределом 3Gi измерен пик \textbf{1000~MiB} (cgroup \code{memory.peak}).
+        Подобранный предел \textbf{1200Mi} (пик + 20\,\%): задание завершено, пик в повторных запусках 1012--1023~MiB.
+  \item RustFS (S3 из ДЗ~2) развёрнут в кластере: Deployment + PVC 10Gi + Service \code{s3}. В него загружены CSV (847\,619\,384 байт)
+        и 10\,000 JSON-вакансий.
+  \item Indexed Job: 8 частей файла, по 4 пода одновременно, предел 256Mi подобран по пику 165--186~MiB. Затем reduce.
+        \ok{Топ-10 пар навыков совпадает с ДЗ~3}, топ-100 навыков, пар и троек тоже.
+  \item Нехватка CPU: третий под с заявкой 5~CPU ждал в \textbf{Pending} (\code{Insufficient cpu}), пока не освободился процессор.
+        Вытеснение: под \code{batch-high} вытеснил под \code{batch-low} (\textbf{Preempted}).
+        Квота: из 8 подов по 1~CPU одновременно создаются только 3, остальные получают отказ \code{exceeded quota}.
+\end{itemize}
+\end{note}
+
+\section{Кластер и образ}
+Docker работает внутри WSL2 (Ubuntu 24.04). Кластер поднят через \textbf{kind v0.33.0}: один узел \code{hh-control-plane}
+(Kubernetes v1.37.0), на узле 12~CPU и 7,6~ГиБ памяти (выделено WSL). kubectl v1.37.2. Образ \code{hh-skills:1.0} собран
+из \code{Dockerfile} на базе \code{python:3.14-slim} с теми же версиями boto3/psutil, что в ДЗ~3, и загружен в узел командой \code{kind load}.
+В образ входят без изменений \code{mapreduce.py}, \code{config.py}, \code{s3io.py} из ДЗ~3, включая фильтр вакансий по шести ролям аналитиков
+(\code{ANALYST\_ROLES}). Добавлены: \code{entrypoint.py} (печатает пик памяти контейнера), \code{k8s\_map.py} и \code{k8s\_reduce.py} (расчёт по частям).
+
+\shot{01_cluster_image}{Кластер kind, узел Ready, ёмкость узла 12~CPU; образ \code{hh-skills:1.0} и Dockerfile.}
+
+\begin{note}[title={\sffamily\bfseries Найденная проблема (журналы \code{logs/00\_py312\_fork\_bug\_*.log})}]
+Первая сборка была на \code{python:3.12-slim}. В контейнере расчёт сразу падал с \code{UnicodeDecodeError}. Причина в том, что в Linux
+\code{multiprocessing} на Python~3.12 запускает воркеры через \code{fork}. Воркеры наследуют клиент boto3, созданный в родителе, вместе
+с открытыми сокетами, и ответы S3 четырёх процессов перемешиваются. В ДЗ~3 расчёт шёл на Windows, где используется \code{spawn}, поэтому
+ошибка не проявлялась. Отдельно проверено, что сам файл в корректном UTF-8 и что чтения по Range из S3 возвращают ровно запрошенные байты.
+Решение — \textbf{Python 3.14, как в \code{.python-version} ДЗ~3}: в нём на Linux по умолчанию используется \code{forkserver},
+который сокеты не наследует. Код ДЗ~3 не менялся.
+\end{note}
+
+\section{Задание с заявками и пределами: OOMKilled и подбор предела}
+На этом шаге S3 ещё \textbf{вне кластера}, как в ДЗ~2: отдельный контейнер RustFS \code{s3-hw2} в docker-сети \code{kind}.
+Job запускает программу ДЗ~3 без изменений (\code{mapreduce.py --workers 4 --chunk-mb 32}), заявка 2~CPU, предел 4~CPU.
+Меняется только память: \code{10-job-oom.yaml} (256Mi), \code{11-job-measure.yaml} (3Gi), \code{12-job-tuned.yaml} (1200Mi).
+
+\shot{02_job_oom}{Предел 256Mi: через секунду после старта (4 воркера читают сплиты по 32~МБ) ядро убило контейнер.
+Статус пода \textbf{OOMKilled}, \code{exitCode 137} (SIGKILL), у Job \code{BackoffLimitExceeded}. Строка с пиком памяти в журнале
+не появилась: процесс убит раньше.}
+
+\shot{03_job_measure}{Тот же Job с заведомо большим пределом 3Gi — замер. Расчёт прошёл за 14,9~c, а \textbf{пик памяти контейнера
+(\code{memory.peak}) = 1000~MiB}. Это то же значение из cgroup, с которым ядро сравнивает \code{limits.memory}. Отдельный прогон того же
+образа в docker без пределов дал 996~MiB.}
+
+\shot{04_job_tuned}{Подобранный предел: \textbf{1000~MiB $\times$ 1,2 = 1200Mi} (20\,\% запаса на разброс: в повторных запусках пик был
+1012--1023~MiB). Задание завершено, топ-10 пар и троек как в ДЗ~3.}
+
+\shot{05_step1_summary}{Сводка шага: 256Mi $\to$ OOMKilled (137), 3Gi $\to$ Completed (пик 1000~MiB), 1200Mi $\to$ Completed
+(пик 1012~MiB, запас около 19\,\%). Заявка памяти равна пределу, поэтому планировщик резервирует на узле ровно столько, сколько нужно.}
+
+\section{S3 из ДЗ 2 внутри кластера и параллельный расчёт по частям}
+\code{20-s3-rustfs.yaml}: PersistentVolumeClaim 10Gi (StorageClass \code{standard}, local-path), Deployment RustFS 1.0.4
+(заявка 0,5~CPU / 512Mi, предел 2~CPU / 2Gi, проверка готовности по порту 9000), Service \code{s3.hh.svc:9000}. Ключи лежат в Secret.
+\code{21-s3-upload-job.yaml} — Job с aws-cli, который загружает в бакет \code{hh-lake} CSV для расчёта и сырые JSON-вакансии из ДЗ~2
+(папка \code{data} проекта примонтирована в узел kind).
+
+\shot{06_s3_in_cluster}{PVC в состоянии Bound, Deployment 1/1, Service ClusterIP; Job загрузки завершён: \code{it\_vacancies\_2024.csv}
+(847\,619\,384 байт) и \code{raw/hh/} (10\,000 объектов, 54,98~МБ).}
+
+\code{30-map-indexed-job.yaml} — \textbf{Indexed Job}: \code{completions: 8}, \code{parallelism: 4}.
+Номер части под получает из переменной \code{JOB\_COMPLETION\_INDEX}, берёт свою восьмую часть файла по байтам, режет её на сплиты по 16~МБ и считает их функцией \code{map\_split} из ДЗ~3. Граница строки
+обрабатывается так же, как в ДЗ~3: строка принадлежит той части, в которой начинается. Частичные счётчики кладутся в S3.
+Предел памяти тоже подобран по пику: первый прогон с 768Mi показал 165--183~MiB на часть, поэтому предел \textbf{256Mi}.
+В следующих прогонах пик 165--186~MiB, все части завершены.
+
+\shot{07_map_parallel}{Одновременно работают 4 пода (индексы 0--3), потом 4--7. Job 8/8 за 16~c. У каждой части свой диапазон байт,
+около 28--29 тыс. строк и пик памяти 165--186~MiB по всем прогонам.}
+
+\shot{08_reduce_top10}{Reduce (\code{31-reduce-job.yaml}) суммирует 8 частей: 56\,044 вакансии аналитиков, 162\,948 уникальных пар,
+1\,032\,987 вхождений пар — те же числа, что в ДЗ~3. \ok{Топ-10 пар совпадает с ДЗ~3 построчно}, топ-100 навыков, пар и троек тоже.
+Файлы: \code{results/k8s\_top10\_pairs.csv} и \code{results/hw3\_top10\_pairs.csv}, \code{diff} пустой.}
+
+\begin{table}[H]\centering\small
+\caption{Топ-10 пар навыков: расчёт в Kubernetes и ДЗ~3}
+\begin{tabular}{r l r r}
+\toprule
+\# & Пара навыков & Kubernetes & ДЗ 3 \\
+\midrule
+1 & BPMN + UML & 3910 & 3910 \\
+2 & BPMN + SQL & 2974 & 2974 \\
+3 & Python + SQL & 2750 & 2750 \\
+4 & SQL + UML & 2688 & 2688 \\
+5 & Анализ данных + Аналитическое мышление & 2568 & 2568 \\
+6 & SQL + Системный анализ & 2453 & 2453 \\
+7 & Аналитическое мышление + Работа с большим объемом информации & 2285 & 2285 \\
+8 & BPMN + Системный анализ & 2263 & 2263 \\
+9 & SQL + Аналитическое мышление & 2090 & 2090 \\
+10 & UML + Системный анализ & 2078 & 2078 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Планирование: нехватка CPU, вытеснение, квота}
+\subsection{Ожидание при нехватке процессора}
+\code{40-cpu-wait-job.yaml}: тот же расчёт по частям, но 3 части и заявка \textbf{5~CPU} на под, все три просятся одновременно.
+До запуска на узле занято 1,45~CPU из 12 (системные поды и S3), свободно 10,55.
+
+\shot{09_cpu_wait}{Поместились два пода (заявки на узле выросли до 11\,450m, 95\,\%), третий остался \textbf{Pending} с событием
+\code{FailedScheduling: 0/1 nodes are available: 1 Insufficient cpu}. Вытеснять некого: у всех подов одинаковый приоритет.
+Когда под~1 завершился (17:34:04), третий сразу запустился (startTime 17:34:04) — он ждал около 6~c. Планировщик смотрит
+именно на \textbf{заявки} (requests), а не на фактическую загрузку процессора.}
+
+\subsection{Вытеснение задачи с низким приоритетом}
+Классы приоритета (\code{50-priorityclasses.yaml}):
+\begin{itemize}
+  \item \code{batch-low} — значение 1000, \code{preemptionPolicy: Never};
+  \item \code{batch-high} — значение 100000, \code{preemptionPolicy: PreemptLowerPriority}.
+\end{itemize}
+Фоновая задача \code{background-low} — 2 пода по 5~CPU. Срочная \code{urgent-high} — полный расчёт ДЗ~3
+на 5~CPU с пределом памяти 1200Mi из шага~2, данные из S3 внутри кластера.
+
+\shot{10_preemption}{Фоновые поды заняли 10~CPU. Срочному поду места нет: сначала \code{FailedScheduling}, затем планировщик выбрал
+жертву с меньшим приоритетом. Событие \textbf{Preempted}: \code{background-low-dcnjw} \textit{Preempted by pod \ldots\ on node hh-control-plane},
+затем \code{Killing}, и срочный под запустился.}
+
+\shot{11_preemption_after}{Срочная задача досчитала: топ-10 пар как в ДЗ~3, пик 1023~MiB при пределе 1200Mi. Job фоновой задачи учёл
+вытесненный под как Failed (1~Failed) и создал замену \code{background-low-zz8k8}. Она запустилась, когда срочная задача освободила CPU.
+Фоновая работа не потеряна, она отложена.}
+
+\subsection{Квота пространства имён}
+\code{60-quota.yaml}: пространство \code{quota-demo} с ResourceQuota \code{team-quota}: requests/limits CPU~$\le$~3,
+памяти~$\le$~3Gi, подов~$\le$~10. \code{61-quota-job.yaml} просит 8 подов по 1~CPU сразу (\code{parallelism: 8}).
+
+\shot{12_quota}{Создано только 3 пода: квота CPU выбрана полностью (\code{requests.cpu 3/3}). Создание остальных отклоняет API-сервер ещё
+до планировщика: \code{FailedCreate \ldots\ forbidden: exceeded quota: team-quota, requested: requests.cpu=1, used: 3, limited: 3}.
+Контроллер Job повторяет попытки и создаёт поды по мере завершения предыдущих: 8/8 за 19~c. На узле при этом свободно ещё около 7~CPU —
+квота ограничивает команду (пространство имён), а не узел.}
+
+\section{Соответствие YARN, Mesos и Kubernetes}
+{\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Что} & \textbf{Hadoop YARN} & \textbf{Apache Mesos} & \textbf{Kubernetes (в этой работе)} \\
+\midrule
+Центральный менеджер & ResourceManager (Scheduler + Applications\-Manager) & Mesos master (распределяет ресурсы между фреймворками) & kube-apiserver + etcd (состояние), kube-scheduler (размещение) \\
+Агент на узле & NodeManager & Mesos agent & kubelet + containerd \\
+Единица выделения & Container (vcores + memory) & Task в executor, ресурсы из offer & Pod: requests/limits cpu и memory \\
+Кто ведёт задание & Application\-Master приложения (MapReduce AM, Spark driver) & Планировщик фреймворка (Marathon, Chronos, Spark) & Контроллер Job (в т.\,ч. Indexed Job) или оператор \\
+Модель планирования & Монолитный планировщик RM; AM запрашивает контейнеры & \textbf{Двухуровневая}: master предлагает ресурсы, фреймворк решает, брать ли & Монолитный планировщик: фильтрация узлов по заявкам и оценка; поды ждут в Pending \\
+Деление между командами & Очереди Capacity/Fair Scheduler (capacity, max-capacity) & Роли, веса и квоты ролей & Namespace + ResourceQuota (+ LimitRange) \\
+Приоритет и вытеснение & Приоритеты приложений; вытеснение между очередями & Revocable-ресурсы, их можно отобрать & PriorityClass + preemption (рис.~10--11) \\
+Превышение памяти & NodeManager убивает контейнер («running beyond physical memory limits», код $-104$/143) & Изолятор cgroups: задача убивается по OOM & Ядро по \code{limits.memory}, OOMKilled, код 137 (рис.~2) \\
+Ожидание ресурсов & Приложение в ACCEPTED, запросы контейнеров ждут & Фреймворк не получает подходящих offers & Pod Pending, \code{Insufficient cpu} (рис.~9) \\
+Чем запускается задача & JVM-процесс или контейнер в cgroups, привязка к экосистеме Hadoop & Свои executor’ы или Docker & Образы контейнеров (OCI), декларативные манифесты \\
+\bottomrule
+\end{tabularx}}
+
+\subsection{Чему в YARN и Mesos соответствует то, что сделано в работе}
+\begin{itemize}
+  \item \textbf{Заявки и пределы.} В YARN приложение просит контейнер с \code{memory} и \code{vcores}, а NodeManager следит, чтобы контейнер
+        не вышел за выделенную память (\code{yarn.nodemanager.pmem-check-enabled}), и убивает его — аналог нашего OOMKilled. В Mesos ресурсы задачи
+        берутся из принятого offer, а ограничение памяти делает изолятор cgroups. В Kubernetes заявка (requests) нужна планировщику, а предел (limits) —
+        ядру. Это разные числа, и при requests = limits под получает гарантированный класс QoS.
+  \item \textbf{Ожидание при нехватке CPU.} В YARN запрос контейнера висит, пока у очереди и узлов нет свободных vcores. В Mesos фреймворк просто
+        не получает подходящих предложений. В Kubernetes под остаётся Pending с причиной в событиях и сам запускается, когда заявки освобождаются.
+  \item \textbf{Вытеснение.} В YARN вытеснение работает между очередями: если очередь недополучает свою гарантированную ёмкость, у других очередей
+        отбирают контейнеры. В Mesos отбирать можно только revocable-ресурсы. В Kubernetes вытеснение идёт по PriorityClass отдельного пода,
+        а Job сам пересоздаёт вытесненный под.
+  \item \textbf{Квота.} Очередь YARN с capacity и max-capacity и квота роли в Mesos соответствуют ResourceQuota пространства имён. Разница в том,
+        что YARN держит лишние запросы в очереди, а Kubernetes отклоняет создание пода сразу (\code{exceeded quota}), и повторяет уже контроллер Job.
+  \item \textbf{Расчёт по частям.} Indexed Job с \code{parallelism} — аналог map-задач MapReduce на YARN: там
+        Application\-Master просит отдельный контейнер на каждый сплит. Reduce-задача запускается отдельным Job.
+        В Mesos то же сделал бы планировщик фреймворка, принимая предложения ресурсов.
+\end{itemize}
+
+\subsection{Чем они отличаются по сути}
+YARN заточен под пакетные задачи Hadoop и данные HDFS: планирование учитывает близость к данным, очереди хорошо делят кластер между командами
+аналитиков. Mesos — тонкий слой, который только раздаёт ресурсы, а решения принимают фреймворки (двухуровневая схема). Это гибко, но для каждого
+типа нагрузки нужен свой фреймворк. Kubernetes сводит всё к одной декларативной модели: под с заявками и пределами, контроллеры, которые доводят
+состояние до описанного, и один планировщик. В этой работе одни и те же механизмы обслужили и хранилище S3 (Deployment + PVC + Service),
+и пакетный расчёт (Job, Indexed Job), и разделение ресурсов (PriorityClass, ResourceQuota). В YARN для хранилища понадобилась бы отдельная
+система, а в Mesos — отдельный фреймворк. Обратная сторона: Kubernetes ничего не знает о расположении данных, а планирует только по заявкам,
+поэтому заявки и пределы приходится подбирать по замерам, как здесь — по \code{memory.peak}.
+
+\section{Состав репозитория}
+{\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Путь} & \textbf{Что внутри} \\
+\midrule
+\code{Dockerfile}, \code{src/} & Образ; код ДЗ~3 (\code{mapreduce.py}, \code{config.py}, \code{s3io.py}) и \code{entrypoint.py}, \code{k8s\_map.py}, \code{k8s\_reduce.py} \\
+\code{k8s/} & Кластер kind, namespace и Secret, Job’ы шага~1, S3 в кластере и загрузка, Indexed Job и reduce, CPU, приоритеты, квота \\
+\code{logs/} & Журналы всех подов (\code{kubectl logs}), \code{describe} заданий, события; \code{00\_py312\_fork\_bug\_*} — первая попытка на Python~3.12 \\
+\code{outputs/}, \code{screenshots/} & Выводы команд текстом и снимки консоли с этими командами \\
+\code{results/}, \code{hw3\_results/} & Топ-10/топ-100 пар из Kubernetes и эталон ДЗ~3 \\
+\code{report/report.tex} & Исходник этого отчёта (XeLaTeX) \\
+\bottomrule
+\end{tabularx}}
+
+\end{document}

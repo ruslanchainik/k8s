@@ -1,0 +1,29 @@
+﻿PS C:\lab5k8s> kubectl apply -f k8s/20-s3-rustfs.yaml
+persistentvolumeclaim/rustfs-data unchanged
+deployment.apps/rustfs unchanged
+service/s3 unchanged
+PS C:\lab5k8s> kubectl rollout status -n hh deployment/rustfs --timeout=300s
+deployment "rustfs" successfully rolled out
+PS C:\lab5k8s> kubectl get "pvc,deploy,svc" -n hh
+NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/rustfs-data   Bound    pvc-f55e8fe4-0eaa-4c9c-9cb2-c107ea306d66   10Gi       RWO            standard       <unset>                 8m55s
+
+NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/rustfs   1/1     1            1           8m55s
+
+NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/s3   ClusterIP   10.96.51.208   <none>        9000/TCP   8m55s
+PS C:\lab5k8s> kubectl get pods -n hh -l app=rustfs -o wide
+NAME                      READY   STATUS    RESTARTS   AGE     IP            NODE               NOMINATED NODE   READINESS GATES
+rustfs-7486f4cfbc-pr2vg   1/1     Running   0          8m55s   10.244.0.12   hh-control-plane   <none>           <none>
+PS C:\lab5k8s> kubectl apply -f k8s/21-s3-upload-job.yaml
+job.batch/s3-upload created
+PS C:\lab5k8s> kubectl wait -n hh --for=condition=Complete job/s3-upload --timeout=900s
+job.batch/s3-upload condition met
+PS C:\lab5k8s> kubectl logs -n hh job/s3-upload
+make_bucket: hh-lake
+Содержимое s3://hh-lake:
+                           PRE raw/
+2026-11-20 17:29:39  847619384 it_vacancies_2024.csv
+Total Objects: 10000
+   Total Size: 54984037

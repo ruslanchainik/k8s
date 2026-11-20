@@ -1,0 +1,7 @@
+LAST SEEN   TYPE     REASON             OBJECT             MESSAGE
+41s         Normal   Scheduled          pod/reduce-fl7qn   Successfully assigned hh/reduce-fl7qn to hh-control-plane
+42s         Normal   SuccessfulCreate   job/reduce         Created pod: reduce-fl7qn
+41s         Normal   Pulled             pod/reduce-fl7qn   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+41s         Normal   Created            pod/reduce-fl7qn   Container created
+41s         Normal   Started            pod/reduce-fl7qn   Container started
+25s         Normal   Completed          job/reduce         Job completed

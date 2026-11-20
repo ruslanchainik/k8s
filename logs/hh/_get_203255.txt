@@ -1,0 +1,21 @@
+NAME                          STATUS     COMPLETIONS   DURATION   AGE     CONTAINERS   IMAGES                  SELECTOR
+job.batch/map-parts           Complete   8/8           15s        34s     map          hh-skills:1.0           batch.kubernetes.io/controller-uid=634e7f0f-7087-44b6-b589-86b39896d569
+job.batch/mapreduce-measure   Complete   1/1           16s        15m     mapreduce    hh-skills:1.0           batch.kubernetes.io/controller-uid=a423bf37-f827-4a6f-a3ec-75635c3c51fe
+job.batch/mapreduce-oom       Failed     0/1           15m        15m     mapreduce    hh-skills:1.0           batch.kubernetes.io/controller-uid=03036bda-fe4d-4220-8c9d-bcf6507d806b
+job.batch/mapreduce-tuned     Complete   1/1           17s        13m     mapreduce    hh-skills:1.0           batch.kubernetes.io/controller-uid=31065191-0f3a-4032-81b8-edc5511f23ac
+job.batch/s3-upload           Complete   1/1           2m56s      3m46s   upload       amazon/aws-cli:2.27.0   batch.kubernetes.io/controller-uid=9ad62516-6d0a-4fe9-bf20-3fdc227f9728
+
+NAME                          READY   STATUS      RESTARTS   AGE     IP            NODE               NOMINATED NODE   READINESS GATES
+pod/map-parts-0-crw6f         0/1     Completed   0          34s     10.244.0.15   hh-control-plane   <none>           <none>
+pod/map-parts-1-mf9kz         0/1     Completed   0          34s     10.244.0.16   hh-control-plane   <none>           <none>
+pod/map-parts-2-7db6j         0/1     Completed   0          34s     10.244.0.17   hh-control-plane   <none>           <none>
+pod/map-parts-3-zjhwd         0/1     Completed   0          34s     10.244.0.18   hh-control-plane   <none>           <none>
+pod/map-parts-4-494ln         0/1     Completed   0          25s     10.244.0.19   hh-control-plane   <none>           <none>
+pod/map-parts-5-4ltqp         0/1     Completed   0          25s     10.244.0.20   hh-control-plane   <none>           <none>
+pod/map-parts-6-rgfb4         0/1     Completed   0          24s     10.244.0.21   hh-control-plane   <none>           <none>
+pod/map-parts-7-bsdzg         0/1     Completed   0          24s     10.244.0.22   hh-control-plane   <none>           <none>
+pod/mapreduce-measure-zfhjq   0/1     Completed   0          15m     10.244.0.8    hh-control-plane   <none>           <none>
+pod/mapreduce-oom-qklwr       0/1     OOMKilled   0          15m     10.244.0.7    hh-control-plane   <none>           <none>
+pod/mapreduce-tuned-4nz7r     0/1     Completed   0          13m     10.244.0.10   hh-control-plane   <none>           <none>
+pod/rustfs-7486f4cfbc-pr2vg   1/1     Running     0          12m     10.244.0.12   hh-control-plane   <none>           <none>
+pod/s3-upload-8tmh8           0/1     Completed   0          3m46s   10.244.0.14   hh-control-plane   <none>           <none>

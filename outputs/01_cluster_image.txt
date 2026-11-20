@@ -1,0 +1,34 @@
+﻿PS C:\lab5k8s> kind get clusters
+hh
+PS C:\lab5k8s> kubectl get nodes -o wide
+NAME               STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+hh-control-plane   Ready    control-plane   101m   v1.37.0   172.22.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+PS C:\lab5k8s> kubectl describe node hh-control-plane | Select-String -Pattern "^(Capacity|Allocatable):" -Context 0,2
+> Capacity:
+    cpu:                12
+    ephemeral-storage:  1081101176832
+> Allocatable:
+    cpu:                12
+    ephemeral-storage:  1081101176832
+PS C:\lab5k8s> docker images hh-skills
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+hh-skills:1.0   16ead865b2f0        249MB         65.4MB        
+PS C:\lab5k8s> kind load docker-image hh-skills:1.0 --name hh
+Image: "hh-skills:1.0" with ID "sha256:16ead865b2f0cb4b0f48b1d57032cd151a9eb718f34a6957e173dc159009bde6" not yet present on node "hh-control-plane", loading...
+PS C:\lab5k8s> Get-Content -Encoding UTF8 Dockerfile
+FROM python:3.14-slim
+
+WORKDIR /app
+RUN pip install --no-cache-dir boto3==1.43.116 psutil==7.2.2
+
+COPY src/ /app/
+COPY hw3_results/top100_*.csv /app/hw3_results/
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONIOENCODING=utf-8 \
+    S3_BUCKET=hh-lake \
+    S3_KEY=it_vacancies_2024.csv
+
+ENTRYPOINT ["python", "/app/entrypoint.py"]
+CMD ["mapreduce.py", "--workers", "4", "--chunk-mb", "32"]

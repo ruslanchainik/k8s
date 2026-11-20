@@ -1,0 +1,2 @@
+[entrypoint] pod=mapreduce-oom-qklwr скрипт=mapreduce.py аргументы=['--workers', '4', '--chunk-mb', '32'] предел памяти (memory.max)=256 MiB
+s3://hh-lake/it_vacancies_2024.csv: 847,619,384 байт, сплитов: 26 по 32 МБ, map-воркеров: 4

@@ -1,0 +1,37 @@
+﻿PS C:\lab5k8s> kubectl apply -f k8s/60-quota.yaml
+namespace/quota-demo created
+secret/s3-credentials created
+resourcequota/team-quota created
+PS C:\lab5k8s> kubectl describe resourcequota team-quota -n quota-demo
+Name:            team-quota
+Namespace:       quota-demo
+Resource         Used  Hard
+--------         ----  ----
+limits.cpu       0     3
+limits.memory    0     3Gi
+pods             0     10
+requests.cpu     0     3
+requests.memory  0     3Gi
+PS C:\lab5k8s> kubectl apply -f k8s/61-quota-job.yaml
+job.batch/map-parts-quota created
+PS C:\lab5k8s> Start-Sleep 3
+PS C:\lab5k8s> kubectl get pods -n quota-demo
+NAME                      READY   STATUS              RESTARTS   AGE
+map-parts-quota-0-6g9g8   0/1     ContainerCreating   0          3s
+map-parts-quota-1-8fhjt   1/1     Running             0          3s
+map-parts-quota-2-m8zvj   1/1     Running             0          3s
+PS C:\lab5k8s> kubectl describe resourcequota team-quota -n quota-demo | Select-String "cpu|memory|pods"
+limits.cpu       3      3
+limits.memory    768Mi  3Gi
+pods             3      10
+requests.cpu     3      3
+requests.memory  768Mi  3Gi
+PS C:\lab5k8s> kubectl get events -n quota-demo --field-selector reason=FailedCreate -o custom-columns="OBJECT:.involvedObject.name,REASON:.reason,MESSAGE:.message" | Select-Object -First 3
+OBJECT            REASON         MESSAGE
+map-parts-quota   FailedCreate   Error creating: pods "map-parts-quota-6-n5hsb" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+map-parts-quota   FailedCreate   Error creating: pods "map-parts-quota-3-vkt5k" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+PS C:\lab5k8s> kubectl wait -n quota-demo --for=condition=Complete job/map-parts-quota --timeout=900s
+job.batch/map-parts-quota condition met
+PS C:\lab5k8s> kubectl get job map-parts-quota -n quota-demo
+NAME              STATUS     COMPLETIONS   DURATION   AGE
+map-parts-quota   Complete   8/8           19s        20s

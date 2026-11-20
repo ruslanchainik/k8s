@@ -1,0 +1,41 @@
+LAST SEEN   TYPE      REASON                 OBJECT                        MESSAGE
+114s        Normal    Scheduled              pod/mapreduce-measure-zfhjq   Successfully assigned hh/mapreduce-measure-zfhjq to hh-control-plane
+10m         Normal    Scheduled              pod/mapreduce-oom-scx77       Successfully assigned hh/mapreduce-oom-scx77 to hh-control-plane
+45s         Normal    Scheduled              pod/mapreduce-tuned-4nz7r     Successfully assigned hh/mapreduce-tuned-4nz7r to hh-control-plane
+2m9s        Normal    Scheduled              pod/mapreduce-oom-qklwr       Successfully assigned hh/mapreduce-oom-qklwr to hh-control-plane
+10m         Normal    Scheduled              pod/mapreduce-measure-h88zg   Successfully assigned hh/mapreduce-measure-h88zg to hh-control-plane
+84s         Normal    Scheduled              pod/mapreduce-tuned-dbkp4     Successfully assigned hh/mapreduce-tuned-dbkp4 to hh-control-plane
+12m         Normal    Scheduled              pod/dnstest                   Successfully assigned hh/dnstest to hh-control-plane
+12m         Normal    Started                pod/dnstest                   Container started
+12m         Normal    Created                pod/dnstest                   Container created
+12m         Normal    Pulled                 pod/dnstest                   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+10m         Normal    SuccessfulCreate       job/mapreduce-oom             Created pod: mapreduce-oom-scx77
+10m         Normal    Started                pod/mapreduce-oom-scx77       Container started
+10m         Normal    Created                pod/mapreduce-oom-scx77       Container created
+10m         Normal    Pulled                 pod/mapreduce-oom-scx77       Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+10m         Warning   BackoffLimitExceeded   job/mapreduce-oom             Job has reached the specified backoff limit
+10m         Normal    SuccessfulCreate       job/mapreduce-measure         Created pod: mapreduce-measure-h88zg
+10m         Normal    Started                pod/mapreduce-measure-h88zg   Container started
+10m         Normal    Created                pod/mapreduce-measure-h88zg   Container created
+10m         Normal    Pulled                 pod/mapreduce-measure-h88zg   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+10m         Warning   BackoffLimitExceeded   job/mapreduce-measure         Job has reached the specified backoff limit
+2m9s        Normal    Pulled                 pod/mapreduce-oom-qklwr       Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+2m9s        Normal    Created                pod/mapreduce-oom-qklwr       Container created
+2m9s        Normal    Started                pod/mapreduce-oom-qklwr       Container started
+2m9s        Normal    SuccessfulCreate       job/mapreduce-oom             Created pod: mapreduce-oom-qklwr
+2m5s        Warning   BackoffLimitExceeded   job/mapreduce-oom             Job has reached the specified backoff limit
+115s        Normal    SuccessfulCreate       job/mapreduce-measure         Created pod: mapreduce-measure-zfhjq
+114s        Normal    Created                pod/mapreduce-measure-zfhjq   Container created
+114s        Normal    Pulled                 pod/mapreduce-measure-zfhjq   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+114s        Normal    Started                pod/mapreduce-measure-zfhjq   Container started
+99s         Normal    Completed              job/mapreduce-measure         Job completed
+84s         Normal    SuccessfulCreate       job/mapreduce-tuned           Created pod: mapreduce-tuned-dbkp4
+83s         Normal    Pulled                 pod/mapreduce-tuned-dbkp4     Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+83s         Normal    Created                pod/mapreduce-tuned-dbkp4     Container created
+83s         Normal    Started                pod/mapreduce-tuned-dbkp4     Container started
+61s         Normal    Completed              job/mapreduce-tuned           Job completed
+45s         Normal    Started                pod/mapreduce-tuned-4nz7r     Container started
+45s         Normal    Created                pod/mapreduce-tuned-4nz7r     Container created
+45s         Normal    Pulled                 pod/mapreduce-tuned-4nz7r     Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+45s         Normal    SuccessfulCreate       job/mapreduce-tuned           Created pod: mapreduce-tuned-4nz7r
+27s         Normal    Completed              job/mapreduce-tuned           Job completed

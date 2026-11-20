@@ -1,0 +1,55 @@
+LAST SEEN   TYPE      REASON             OBJECT                        MESSAGE
+39s         Normal    Scheduled          pod/map-parts-quota-2-m8zvj   Successfully assigned quota-demo/map-parts-quota-2-m8zvj to hh-control-plane
+39s         Normal    Scheduled          pod/map-parts-quota-0-6g9g8   Successfully assigned quota-demo/map-parts-quota-0-6g9g8 to hh-control-plane
+35s         Normal    Scheduled          pod/map-parts-quota-5-6c2fk   Successfully assigned quota-demo/map-parts-quota-5-6c2fk to hh-control-plane
+28s         Normal    Scheduled          pod/map-parts-quota-6-qhvmw   Successfully assigned quota-demo/map-parts-quota-6-qhvmw to hh-control-plane
+28s         Normal    Scheduled          pod/map-parts-quota-7-cj9s6   Successfully assigned quota-demo/map-parts-quota-7-cj9s6 to hh-control-plane
+42s         Warning   FailedScheduling   pod/map-parts-quota-1-8fhjt   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+39s         Normal    Scheduled          pod/map-parts-quota-1-8fhjt   Successfully assigned quota-demo/map-parts-quota-1-8fhjt to hh-control-plane
+35s         Normal    Scheduled          pod/map-parts-quota-3-zrbqr   Successfully assigned quota-demo/map-parts-quota-3-zrbqr to hh-control-plane
+35s         Normal    Scheduled          pod/map-parts-quota-4-dfdqb   Successfully assigned quota-demo/map-parts-quota-4-dfdqb to hh-control-plane
+42s         Warning   FailedScheduling   pod/map-parts-quota-0-6g9g8   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+42s         Warning   FailedScheduling   pod/map-parts-quota-2-m8zvj   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+42s         Warning   FailedCreate       job/map-parts-quota           Error creating: pods "map-parts-quota-6-n5hsb" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+42s         Normal    SuccessfulCreate   job/map-parts-quota           Created pod: map-parts-quota-2-m8zvj
+42s         Normal    SuccessfulCreate   job/map-parts-quota           Created pod: map-parts-quota-1-8fhjt
+42s         Normal    SuccessfulCreate   job/map-parts-quota           Created pod: map-parts-quota-0-6g9g8
+42s         Warning   FailedCreate       job/map-parts-quota           Error creating: pods "map-parts-quota-3-vkt5k" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+42s         Warning   FailedCreate       job/map-parts-quota           Error creating: pods "map-parts-quota-4-wc27n" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+42s         Warning   FailedCreate       job/map-parts-quota           Error creating: pods "map-parts-quota-5-srrp8" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+41s         Warning   FailedCreate       job/map-parts-quota           Error creating: pods "map-parts-quota-3-zrq5q" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+39s         Normal    Created            pod/map-parts-quota-2-m8zvj   Container created
+39s         Normal    Started            pod/map-parts-quota-2-m8zvj   Container started
+39s         Warning   FailedCreate       job/map-parts-quota           Error creating: pods "map-parts-quota-3-v2mcz" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+39s         Normal    Pulled             pod/map-parts-quota-0-6g9g8   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+39s         Normal    Created            pod/map-parts-quota-0-6g9g8   Container created
+39s         Normal    Started            pod/map-parts-quota-0-6g9g8   Container started
+39s         Normal    Pulled             pod/map-parts-quota-1-8fhjt   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+39s         Normal    Created            pod/map-parts-quota-1-8fhjt   Container created
+39s         Normal    Started            pod/map-parts-quota-1-8fhjt   Container started
+39s         Normal    Pulled             pod/map-parts-quota-2-m8zvj   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+38s         Warning   FailedCreate       job/map-parts-quota           Error creating: pods "map-parts-quota-3-vrdsq" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+37s         Warning   FailedCreate       job/map-parts-quota           Error creating: pods "map-parts-quota-3-wgtxb" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+37s         Warning   FailedCreate       job/map-parts-quota           Error creating: pods "map-parts-quota-3-mczpb" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+36s         Normal    SuccessfulCreate   job/map-parts-quota           Created pod: map-parts-quota-4-dfdqb
+36s         Normal    SuccessfulCreate   job/map-parts-quota           Created pod: map-parts-quota-5-6c2fk
+36s         Normal    SuccessfulCreate   job/map-parts-quota           Created pod: map-parts-quota-3-zrbqr
+35s         Normal    Started            pod/map-parts-quota-4-dfdqb   Container started
+35s         Normal    Pulled             pod/map-parts-quota-4-dfdqb   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+35s         Normal    Created            pod/map-parts-quota-3-zrbqr   Container created
+35s         Normal    Started            pod/map-parts-quota-5-6c2fk   Container started
+35s         Normal    Created            pod/map-parts-quota-5-6c2fk   Container created
+35s         Normal    Pulled             pod/map-parts-quota-5-6c2fk   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+35s         Normal    Started            pod/map-parts-quota-3-zrbqr   Container started
+35s         Normal    Pulled             pod/map-parts-quota-3-zrbqr   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+35s         Normal    Created            pod/map-parts-quota-4-dfdqb   Container created
+30s         Warning   FailedCreate       job/map-parts-quota           (combined from similar events): Error creating: pods "map-parts-quota-6-6m6lw" is forbidden: exceeded quota: team-quota, requested: limits.cpu=1,requests.cpu=1, used: limits.cpu=3,requests.cpu=3, limited: limits.cpu=3,requests.cpu=3
+29s         Normal    SuccessfulCreate   job/map-parts-quota           Created pod: map-parts-quota-6-qhvmw
+29s         Normal    SuccessfulCreate   job/map-parts-quota           Created pod: map-parts-quota-7-cj9s6
+28s         Normal    Pulled             pod/map-parts-quota-6-qhvmw   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+28s         Normal    Created            pod/map-parts-quota-6-qhvmw   Container created
+28s         Normal    Started            pod/map-parts-quota-7-cj9s6   Container started
+28s         Normal    Created            pod/map-parts-quota-7-cj9s6   Container created
+28s         Normal    Pulled             pod/map-parts-quota-7-cj9s6   Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+28s         Normal    Started            pod/map-parts-quota-6-qhvmw   Container started
+23s         Normal    Completed          job/map-parts-quota           Job completed

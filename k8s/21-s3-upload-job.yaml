@@ -1,0 +1,39 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: s3-upload
+  namespace: hh
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: upload
+          image: amazon/aws-cli:2.27.0
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -e
+              S3="aws --endpoint-url http://s3:9000"
+              $S3 s3 mb s3://hh-lake || true
+              $S3 s3 cp /src/it_vacancies_2024.csv s3://hh-lake/it_vacancies_2024.csv --only-show-errors
+              $S3 s3 cp /src/hh s3://hh-lake/raw/hh/ --recursive --only-show-errors
+              echo "Содержимое s3://hh-lake:"
+              $S3 s3 ls s3://hh-lake/
+              $S3 s3 ls s3://hh-lake/raw/hh/ --summarize | tail -2
+          env:
+            - {name: AWS_DEFAULT_REGION, value: us-east-1}
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom: {secretKeyRef: {name: s3-credentials, key: S3_ACCESS_KEY}}
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom: {secretKeyRef: {name: s3-credentials, key: S3_SECRET_KEY}}
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits:   {cpu: "1", memory: 512Mi}
+          volumeMounts:
+            - {name: src, mountPath: /src, readOnly: true}
+      volumes:
+        - name: src
+          hostPath: {path: /data-src, type: Directory}

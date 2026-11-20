@@ -1,0 +1,420 @@
+Name:               map-cpu-wait
+Namespace:          hh
+Selector:           batch.kubernetes.io/controller-uid=65adbcd4-c41e-4b17-bd84-6a33ea26168f
+Labels:             app=map-cpu-wait
+                    batch.kubernetes.io/controller-uid=65adbcd4-c41e-4b17-bd84-6a33ea26168f
+                    batch.kubernetes.io/job-name=map-cpu-wait
+                    controller-uid=65adbcd4-c41e-4b17-bd84-6a33ea26168f
+                    job-name=map-cpu-wait
+Annotations:        <none>
+Parallelism:        3
+Completions:        3
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2
+Start Time:         Fri, 20 Nov 2026 20:33:58 +0300
+Completed At:       Fri, 20 Nov 2026 20:34:14 +0300
+Duration:           16s
+Pods Statuses:      0 Active (0 Ready) / 3 Succeeded / 0 Failed
+Completed Indexes:  0-2
+Pod Template:
+  Labels:  app=map-cpu-wait
+           batch.kubernetes.io/controller-uid=65adbcd4-c41e-4b17-bd84-6a33ea26168f
+           batch.kubernetes.io/job-name=map-cpu-wait
+           controller-uid=65adbcd4-c41e-4b17-bd84-6a33ea26168f
+           job-name=map-cpu-wait
+  Containers:
+   map:
+    Image:      hh-skills:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      k8s_map.py
+    Limits:
+      cpu:     5
+      memory:  512Mi
+    Requests:
+      cpu:     5
+      memory:  512Mi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:      http://s3.hh.svc.cluster.local:9000
+      PARTS:            3
+      PARTIALS_PREFIX:  k8s/cpuwait
+    Mounts:             <none>
+  Volumes:              <none>
+  Node-Selectors:       <none>
+  Tolerations:          <none>
+
+
+Name:               map-parts
+Namespace:          hh
+Selector:           batch.kubernetes.io/controller-uid=d0148457-fb2e-4a67-ba13-5fe862a53fea
+Labels:             app=map-parts
+                    batch.kubernetes.io/controller-uid=d0148457-fb2e-4a67-ba13-5fe862a53fea
+                    batch.kubernetes.io/job-name=map-parts
+                    controller-uid=d0148457-fb2e-4a67-ba13-5fe862a53fea
+                    job-name=map-parts
+Annotations:        <none>
+Parallelism:        4
+Completions:        8
+Completion Mode:    Indexed
+Suspend:            false
+Backoff Limit:      2
+Start Time:         Fri, 20 Nov 2026 20:32:58 +0300
+Completed At:       Fri, 20 Nov 2026 20:33:13 +0300
+Duration:           15s
+Pods Statuses:      0 Active (0 Ready) / 8 Succeeded / 0 Failed
+Completed Indexes:  0-7
+Pod Template:
+  Labels:  app=map-parts
+           batch.kubernetes.io/controller-uid=d0148457-fb2e-4a67-ba13-5fe862a53fea
+           batch.kubernetes.io/job-name=map-parts
+           controller-uid=d0148457-fb2e-4a67-ba13-5fe862a53fea
+           job-name=map-parts
+  Containers:
+   map:
+    Image:      hh-skills:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      k8s_map.py
+    Limits:
+      cpu:     1
+      memory:  256Mi
+    Requests:
+      cpu:     1
+      memory:  256Mi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:  http://s3.hh.svc.cluster.local:9000
+      PARTS:        8
+      CHUNK_MB:     16
+    Mounts:         <none>
+  Volumes:          <none>
+  Node-Selectors:   <none>
+  Tolerations:      <none>
+
+
+Name:                        mapreduce-measure
+Namespace:                   hh
+Selector:                    batch.kubernetes.io/controller-uid=a423bf37-f827-4a6f-a3ec-75635c3c51fe
+Labels:                      app=mapreduce
+                             batch.kubernetes.io/controller-uid=a423bf37-f827-4a6f-a3ec-75635c3c51fe
+                             batch.kubernetes.io/job-name=mapreduce-measure
+                             controller-uid=a423bf37-f827-4a6f-a3ec-75635c3c51fe
+                             job-name=mapreduce-measure
+                             run=measure
+Annotations:                 <none>
+Parallelism:                 1
+Completions:                 1
+Completion Mode:             NonIndexed
+Suspend:                     false
+Backoff Limit:               0
+TTL Seconds After Finished:  86400
+Start Time:                  Fri, 20 Nov 2026 20:17:50 +0300
+Completed At:                Fri, 20 Nov 2026 20:18:06 +0300
+Duration:                    16s
+Pods Statuses:               0 Active (0 Ready) / 1 Succeeded / 0 Failed
+Pod Template:
+  Labels:  app=mapreduce
+           batch.kubernetes.io/controller-uid=a423bf37-f827-4a6f-a3ec-75635c3c51fe
+           batch.kubernetes.io/job-name=mapreduce-measure
+           controller-uid=a423bf37-f827-4a6f-a3ec-75635c3c51fe
+           job-name=mapreduce-measure
+           run=measure
+  Containers:
+   mapreduce:
+    Image:      hh-skills:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      mapreduce.py
+      --workers
+      4
+      --chunk-mb
+      32
+    Limits:
+      cpu:     4
+      memory:  3Gi
+    Requests:
+      cpu:     2
+      memory:  3Gi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:  http://s3-hw2:9000
+    Mounts:         <none>
+  Volumes:          <none>
+  Node-Selectors:   <none>
+  Tolerations:      <none>
+
+
+Name:                        mapreduce-oom
+Namespace:                   hh
+Selector:                    batch.kubernetes.io/controller-uid=03036bda-fe4d-4220-8c9d-bcf6507d806b
+Labels:                      app=mapreduce
+                             batch.kubernetes.io/controller-uid=03036bda-fe4d-4220-8c9d-bcf6507d806b
+                             batch.kubernetes.io/job-name=mapreduce-oom
+                             controller-uid=03036bda-fe4d-4220-8c9d-bcf6507d806b
+                             job-name=mapreduce-oom
+                             run=oom
+Annotations:                 <none>
+Parallelism:                 1
+Completions:                 1
+Completion Mode:             NonIndexed
+Suspend:                     false
+Backoff Limit:               0
+TTL Seconds After Finished:  86400
+Start Time:                  Fri, 20 Nov 2026 20:17:36 +0300
+Pods Statuses:               0 Active (0 Ready) / 0 Succeeded / 1 Failed
+Pod Template:
+  Labels:  app=mapreduce
+           batch.kubernetes.io/controller-uid=03036bda-fe4d-4220-8c9d-bcf6507d806b
+           batch.kubernetes.io/job-name=mapreduce-oom
+           controller-uid=03036bda-fe4d-4220-8c9d-bcf6507d806b
+           job-name=mapreduce-oom
+           run=oom
+  Containers:
+   mapreduce:
+    Image:      hh-skills:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      mapreduce.py
+      --workers
+      4
+      --chunk-mb
+      32
+    Limits:
+      cpu:     4
+      memory:  256Mi
+    Requests:
+      cpu:     2
+      memory:  256Mi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:  http://s3-hw2:9000
+    Mounts:         <none>
+  Volumes:          <none>
+  Node-Selectors:   <none>
+  Tolerations:      <none>
+
+
+Name:                        mapreduce-tuned
+Namespace:                   hh
+Selector:                    batch.kubernetes.io/controller-uid=9149d8fe-01e8-4ec8-bd10-ac27e1428c17
+Labels:                      app=mapreduce
+                             batch.kubernetes.io/controller-uid=9149d8fe-01e8-4ec8-bd10-ac27e1428c17
+                             batch.kubernetes.io/job-name=mapreduce-tuned
+                             controller-uid=9149d8fe-01e8-4ec8-bd10-ac27e1428c17
+                             job-name=mapreduce-tuned
+                             run=tuned
+Annotations:                 <none>
+Parallelism:                 1
+Completions:                 1
+Completion Mode:             NonIndexed
+Suspend:                     false
+Backoff Limit:               0
+TTL Seconds After Finished:  86400
+Start Time:                  Fri, 20 Nov 2026 20:39:09 +0300
+Completed At:                Fri, 20 Nov 2026 20:39:33 +0300
+Duration:                    24s
+Pods Statuses:               0 Active (0 Ready) / 1 Succeeded / 0 Failed
+Pod Template:
+  Labels:  app=mapreduce
+           batch.kubernetes.io/controller-uid=9149d8fe-01e8-4ec8-bd10-ac27e1428c17
+           batch.kubernetes.io/job-name=mapreduce-tuned
+           controller-uid=9149d8fe-01e8-4ec8-bd10-ac27e1428c17
+           job-name=mapreduce-tuned
+           run=tuned
+  Containers:
+   mapreduce:
+    Image:      hh-skills:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      mapreduce.py
+      --workers
+      4
+      --chunk-mb
+      32
+    Limits:
+      cpu:     4
+      memory:  1200Mi
+    Requests:
+      cpu:     2
+      memory:  1200Mi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:  http://s3-hw2:9000
+    Mounts:         <none>
+  Volumes:          <none>
+  Node-Selectors:   <none>
+  Tolerations:      <none>
+
+
+Name:             reduce
+Namespace:        hh
+Selector:         batch.kubernetes.io/controller-uid=6e3c4442-bdad-432a-bf8a-f618d4aea267
+Labels:           app=reduce
+                  batch.kubernetes.io/controller-uid=6e3c4442-bdad-432a-bf8a-f618d4aea267
+                  batch.kubernetes.io/job-name=reduce
+                  controller-uid=6e3c4442-bdad-432a-bf8a-f618d4aea267
+                  job-name=reduce
+Annotations:      <none>
+Parallelism:      1
+Completions:      1
+Completion Mode:  NonIndexed
+Suspend:          false
+Backoff Limit:    1
+Start Time:       Fri, 20 Nov 2026 20:33:24 +0300
+Completed At:     Fri, 20 Nov 2026 20:33:37 +0300
+Duration:         13s
+Pods Statuses:    0 Active (0 Ready) / 1 Succeeded / 0 Failed
+Pod Template:
+  Labels:  app=reduce
+           batch.kubernetes.io/controller-uid=6e3c4442-bdad-432a-bf8a-f618d4aea267
+           batch.kubernetes.io/job-name=reduce
+           controller-uid=6e3c4442-bdad-432a-bf8a-f618d4aea267
+           job-name=reduce
+  Containers:
+   reduce:
+    Image:      hh-skills:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      k8s_reduce.py
+    Limits:
+      cpu:     2
+      memory:  3Gi
+    Requests:
+      cpu:     1
+      memory:  2Gi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:  http://s3.hh.svc.cluster.local:9000
+      PARTS:        8
+    Mounts:         <none>
+  Volumes:          <none>
+  Node-Selectors:   <none>
+  Tolerations:      <none>
+
+
+Name:             s3-upload
+Namespace:        hh
+Selector:         batch.kubernetes.io/controller-uid=9ad62516-6d0a-4fe9-bf20-3fdc227f9728
+Labels:           batch.kubernetes.io/controller-uid=9ad62516-6d0a-4fe9-bf20-3fdc227f9728
+                  batch.kubernetes.io/job-name=s3-upload
+                  controller-uid=9ad62516-6d0a-4fe9-bf20-3fdc227f9728
+                  job-name=s3-upload
+Annotations:      <none>
+Parallelism:      1
+Completions:      1
+Completion Mode:  NonIndexed
+Suspend:          false
+Backoff Limit:    2
+Start Time:       Fri, 20 Nov 2026 20:29:09 +0300
+Completed At:     Fri, 20 Nov 2026 20:32:05 +0300
+Duration:         2m56s
+Pods Statuses:    0 Active (0 Ready) / 1 Succeeded / 0 Failed
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=9ad62516-6d0a-4fe9-bf20-3fdc227f9728
+           batch.kubernetes.io/job-name=s3-upload
+           controller-uid=9ad62516-6d0a-4fe9-bf20-3fdc227f9728
+           job-name=s3-upload
+  Containers:
+   upload:
+    Image:      amazon/aws-cli:2.27.0
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      /bin/sh
+      -c
+    Args:
+      set -e
+      S3="aws --endpoint-url http://s3:9000"
+      $S3 s3 mb s3://hh-lake || true
+      $S3 s3 cp /src/it_vacancies_2024.csv s3://hh-lake/it_vacancies_2024.csv --only-show-errors
+      $S3 s3 cp /src/hh s3://hh-lake/raw/hh/ --recursive --only-show-errors
+      echo "Содержимое s3://hh-lake:"
+      $S3 s3 ls s3://hh-lake/
+      $S3 s3 ls s3://hh-lake/raw/hh/ --summarize | tail -2
+      
+    Limits:
+      cpu:     1
+      memory:  512Mi
+    Requests:
+      cpu:     250m
+      memory:  256Mi
+    Environment:
+      AWS_DEFAULT_REGION:     us-east-1
+      AWS_ACCESS_KEY_ID:      <set to the key 'S3_ACCESS_KEY' in secret 's3-credentials'>  Optional: false
+      AWS_SECRET_ACCESS_KEY:  <set to the key 'S3_SECRET_KEY' in secret 's3-credentials'>  Optional: false
+    Mounts:
+      /src from src (ro)
+  Volumes:
+   src:
+    Type:          HostPath (bare host directory volume)
+    Path:          /data-src
+    HostPathType:  Directory
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+
+
+Name:             urgent-high
+Namespace:        hh
+Selector:         batch.kubernetes.io/controller-uid=6da755b1-1b55-41ae-8b0b-3f720f4e0c99
+Labels:           app=urgent-high
+                  batch.kubernetes.io/controller-uid=6da755b1-1b55-41ae-8b0b-3f720f4e0c99
+                  batch.kubernetes.io/job-name=urgent-high
+                  controller-uid=6da755b1-1b55-41ae-8b0b-3f720f4e0c99
+                  job-name=urgent-high
+Annotations:      <none>
+Parallelism:      1
+Completions:      1
+Completion Mode:  NonIndexed
+Suspend:          false
+Backoff Limit:    0
+Start Time:       Fri, 20 Nov 2026 20:34:30 +0300
+Completed At:     Fri, 20 Nov 2026 20:34:53 +0300
+Duration:         23s
+Pods Statuses:    0 Active (0 Ready) / 1 Succeeded / 0 Failed
+Pod Template:
+  Labels:  app=urgent-high
+           batch.kubernetes.io/controller-uid=6da755b1-1b55-41ae-8b0b-3f720f4e0c99
+           batch.kubernetes.io/job-name=urgent-high
+           controller-uid=6da755b1-1b55-41ae-8b0b-3f720f4e0c99
+           job-name=urgent-high
+  Containers:
+   mapreduce:
+    Image:      hh-skills:1.0
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      mapreduce.py
+      --workers
+      4
+      --chunk-mb
+      32
+      --no-upload
+    Limits:
+      cpu:     5
+      memory:  1200Mi
+    Requests:
+      cpu:     5
+      memory:  1200Mi
+    Environment Variables from:
+      s3-credentials  Secret  Optional: false
+    Environment:
+      S3_ENDPOINT:      http://s3.hh.svc.cluster.local:9000
+    Mounts:             <none>
+  Volumes:              <none>
+  Priority Class Name:  batch-high
+  Node-Selectors:       <none>
+  Tolerations:          <none>

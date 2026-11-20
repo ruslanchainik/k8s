@@ -1,0 +1,12 @@
+NAME                        STATUS     COMPLETIONS   DURATION   AGE   CONTAINERS   IMAGES          SELECTOR
+job.batch/map-parts-quota   Complete   8/8           19s        42s   map          hh-skills:1.0   batch.kubernetes.io/controller-uid=edacdb2d-9992-406c-a55a-0aabdebe92f4
+
+NAME                          READY   STATUS      RESTARTS   AGE   IP            NODE               NOMINATED NODE   READINESS GATES
+pod/map-parts-quota-0-6g9g8   0/1     Completed   0          42s   10.244.0.41   hh-control-plane   <none>           <none>
+pod/map-parts-quota-1-8fhjt   0/1     Completed   0          42s   10.244.0.39   hh-control-plane   <none>           <none>
+pod/map-parts-quota-2-m8zvj   0/1     Completed   0          42s   10.244.0.40   hh-control-plane   <none>           <none>
+pod/map-parts-quota-3-zrbqr   0/1     Completed   0          36s   10.244.0.42   hh-control-plane   <none>           <none>
+pod/map-parts-quota-4-dfdqb   0/1     Completed   0          36s   10.244.0.44   hh-control-plane   <none>           <none>
+pod/map-parts-quota-5-6c2fk   0/1     Completed   0          36s   10.244.0.43   hh-control-plane   <none>           <none>
+pod/map-parts-quota-6-qhvmw   0/1     Completed   0          29s   10.244.0.45   hh-control-plane   <none>           <none>
+pod/map-parts-quota-7-cj9s6   0/1     Completed   0          29s   10.244.0.46   hh-control-plane   <none>           <none>

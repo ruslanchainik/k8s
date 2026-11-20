@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: map-parts
+  namespace: hh
+spec:
+  completionMode: Indexed
+  completions: 8
+  parallelism: 4
+  backoffLimit: 2
+  template:
+    metadata:
+      labels: {app: map-parts}
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: map
+          image: hh-skills:1.0
+          imagePullPolicy: IfNotPresent
+          args: ["k8s_map.py"]
+          env:
+            - {name: S3_ENDPOINT, value: "http://s3.hh.svc.cluster.local:9000"}
+            - {name: PARTS, value: "8"}
+            - {name: CHUNK_MB, value: "16"}
+          envFrom:
+            - secretRef: {name: s3-credentials}
+          resources:
+            requests: {cpu: "1", memory: 256Mi}
+            limits:   {cpu: "1", memory: 256Mi}

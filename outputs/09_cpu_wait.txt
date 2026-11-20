@@ -1,0 +1,32 @@
+﻿PS C:\lab5k8s> kubectl describe node hh-control-plane | Select-String -Pattern "Allocated resources" -Context 0,5
+> Allocated resources:
+    (Total limits may be over 100 percent, i.e., overcommitted.)
+    Resource           Requests     Limits
+    --------           --------     ------
+    cpu                1450m (12%)  2 (16%)
+    memory             802Mi (10%)  2388Mi (30%)
+PS C:\lab5k8s> kubectl apply -f k8s/40-cpu-wait-job.yaml
+job.batch/map-cpu-wait created
+PS C:\lab5k8s> Start-Sleep 3
+PS C:\lab5k8s> kubectl get pods -n hh -l app=map-cpu-wait -o wide
+NAME                   READY   STATUS    RESTARTS   AGE   IP            NODE               NOMINATED NODE   READINESS GATES
+map-cpu-wait-0-m42bm   1/1     Running   0          3s    10.244.0.32   hh-control-plane   <none>           <none>
+map-cpu-wait-1-nz254   1/1     Running   0          3s    10.244.0.33   hh-control-plane   <none>           <none>
+map-cpu-wait-2-49m62   0/1     Pending   0          3s    <none>        <none>             <none>           <none>
+PS C:\lab5k8s> kubectl get events -n hh --field-selector reason=FailedScheduling -o custom-columns="POD:.involvedObject.name,REASON:.reason,MESSAGE:.message"
+POD                    REASON             MESSAGE
+map-cpu-wait-2-49m62   FailedScheduling   0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+PS C:\lab5k8s> kubectl describe node hh-control-plane | Select-String -Pattern "Allocated resources" -Context 0,5
+> Allocated resources:
+    (Total limits may be over 100 percent, i.e., overcommitted.)
+    Resource           Requests      Limits
+    --------           --------      ------
+    cpu                11450m (95%)  12 (100%)
+    memory             1826Mi (23%)  3412Mi (43%)
+PS C:\lab5k8s> kubectl wait -n hh --for=condition=Complete job/map-cpu-wait --timeout=900s
+job.batch/map-cpu-wait condition met
+PS C:\lab5k8s> kubectl get pods -n hh -l app=map-cpu-wait -o custom-columns="POD:.metadata.name,CREATED:.metadata.creationTimestamp,STARTED:.status.startTime,FINISHED:.status.containerStatuses[0].state.terminated.finishedAt,REASON:.status.containerStatuses[0].state.terminated.reason"
+POD                    CREATED                STARTED                FINISHED               REASON
+map-cpu-wait-0-m42bm   2026-11-20T17:33:58Z   2026-11-20T17:33:58Z   2026-11-20T17:34:05Z   Completed
+map-cpu-wait-1-nz254   2026-11-20T17:33:58Z   2026-11-20T17:33:58Z   2026-11-20T17:34:04Z   Completed
+map-cpu-wait-2-49m62   2026-11-20T17:33:58Z   2026-11-20T17:34:04Z   2026-11-20T17:34:11Z   Completed

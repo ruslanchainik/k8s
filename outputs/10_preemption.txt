@@ -1,0 +1,41 @@
+﻿PS C:\lab5k8s> kubectl apply -f k8s/50-priorityclasses.yaml
+priorityclass.scheduling.k8s.io/batch-low created
+priorityclass.scheduling.k8s.io/batch-high created
+PS C:\lab5k8s> kubectl get priorityclass batch-low batch-high
+NAME         VALUE    GLOBAL-DEFAULT   AGE   PREEMPTIONPOLICY
+batch-low    1000     false            1s    Never
+batch-high   100000   false            1s    PreemptLowerPriority
+PS C:\lab5k8s> kubectl apply -f k8s/51-low-priority-job.yaml
+job.batch/background-low created
+PS C:\lab5k8s> kubectl wait -n hh --for=condition=Ready pod -l app=background-low --timeout=120s
+pod/background-low-dcnjw condition met
+pod/background-low-n6dsh condition met
+PS C:\lab5k8s> kubectl get pods -n hh -l "app in (background-low,urgent-high)" -o custom-columns="POD:.metadata.name,PRIORITY:.spec.priorityClassName,STATUS:.status.phase,CPU:.spec.containers[0].resources.requests.cpu"
+POD                    PRIORITY    STATUS    CPU
+background-low-dcnjw   batch-low   Running   5
+background-low-n6dsh   batch-low   Running   5
+PS C:\lab5k8s> kubectl apply -f k8s/52-high-priority-job.yaml
+job.batch/urgent-high created
+PS C:\lab5k8s> Start-Sleep 8
+PS C:\lab5k8s> kubectl get pods -n hh -l "app in (background-low,urgent-high)" -o custom-columns="POD:.metadata.name,PRIORITY:.spec.priorityClassName,STATUS:.status.phase,CPU:.spec.containers[0].resources.requests.cpu,REASON:.status.reason"
+POD                    PRIORITY     STATUS    CPU   REASON
+background-low-n6dsh   batch-low    Running   5     <none>
+urgent-high-z9kvj      batch-high   Running   5     <none>
+PS C:\lab5k8s> kubectl get events -n hh --field-selector reason=Preempted -o custom-columns="POD:.involvedObject.name,REASON:.reason,MESSAGE:.message"
+POD                    REASON      MESSAGE
+background-low-dcnjw   Preempted   Preempted by pod 7653216a-410b-4044-b8f7-c07a9b51a16d on node hh-control-plane
+PS C:\lab5k8s> kubectl get events -n hh --field-selector involvedObject.kind=Pod -o custom-columns="TIME:.lastTimestamp,POD:.involvedObject.name,REASON:.reason" | Select-String "background-low|urgent-high" | Select-Object -Last 14
+2026-11-20T17:34:30Z   background-low-dcnjw      Pulled
+2026-11-20T17:34:30Z   background-low-dcnjw      Created
+2026-11-20T17:34:30Z   background-low-dcnjw      Started
+<nil>                  background-low-dcnjw      Preempted
+2026-11-20T17:34:31Z   background-low-dcnjw      Killing
+<nil>                  background-low-n6dsh      Scheduled
+2026-11-20T17:34:30Z   background-low-n6dsh      Pulled
+2026-11-20T17:34:30Z   background-low-n6dsh      Created
+2026-11-20T17:34:30Z   background-low-n6dsh      Started
+<nil>                  urgent-high-z9kvj         FailedScheduling
+2026-11-20T17:34:34Z   urgent-high-z9kvj         Pulled
+2026-11-20T17:34:34Z   urgent-high-z9kvj         Created
+2026-11-20T17:34:34Z   urgent-high-z9kvj         Started
+<nil>                  urgent-high-z9kvj         Scheduled

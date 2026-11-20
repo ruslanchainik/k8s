@@ -1,0 +1,208 @@
+LAST SEEN   TYPE      REASON                  OBJECT                              MESSAGE
+5m54s       Normal    Scheduled               pod/map-cpu-wait-2-49m62            Successfully assigned hh/map-cpu-wait-2-49m62 to hh-control-plane
+7m38s       Normal    Scheduled               pod/map-parts-3-zjhwd               Successfully assigned hh/map-parts-3-zjhwd to hh-control-plane
+5m28s       Warning   FailedScheduling        pod/urgent-high-z9kvj               0/1 nodes are available: 1 Insufficient cpu. preemption: found a potential placement for pod on node hh-control-plane, preempting 1 victims
+20m         Normal    Scheduled               pod/mapreduce-tuned-4nz7r           Successfully assigned hh/mapreduce-tuned-4nz7r to hh-control-plane
+5m28s       Normal    Preempted               pod/background-low-dcnjw            Preempted by pod 7653216a-410b-4044-b8f7-c07a9b51a16d on node hh-control-plane
+7m          Normal    Scheduled               pod/map-parts-3-7zqqc               Successfully assigned hh/map-parts-3-7zqqc to hh-control-plane
+5m29s       Normal    Scheduled               pod/background-low-n6dsh            Successfully assigned hh/background-low-n6dsh to hh-control-plane
+7m29s       Normal    Scheduled               pod/map-parts-4-494ln               Successfully assigned hh/map-parts-4-494ln to hh-control-plane
+22m         Normal    Scheduled               pod/mapreduce-measure-zfhjq         Successfully assigned hh/mapreduce-measure-zfhjq to hh-control-plane
+7m28s       Normal    Scheduled               pod/map-parts-6-rgfb4               Successfully assigned hh/map-parts-6-rgfb4 to hh-control-plane
+6m53s       Normal    Scheduled               pod/map-parts-4-rkxg9               Successfully assigned hh/map-parts-4-rkxg9 to hh-control-plane
+5m18s       Warning   FailedScheduling        pod/background-low-zz8k8            0/1 nodes are available: 1 Insufficient cpu. preemption: not eligible due to preemptionPolicy=Never.
+5m7s        Normal    Scheduled               pod/background-low-zz8k8            Successfully assigned hh/background-low-zz8k8 to hh-control-plane
+7m38s       Normal    Scheduled               pod/map-parts-2-7db6j               Successfully assigned hh/map-parts-2-7db6j to hh-control-plane
+6m52s       Normal    Scheduled               pod/map-parts-7-xhcl9               Successfully assigned hh/map-parts-7-xhcl9 to hh-control-plane
+17m         Normal    Scheduled               pod/s3-upload-jzksl                 Successfully assigned hh/s3-upload-jzksl to hh-control-plane
+7m          Normal    Scheduled               pod/map-parts-2-6md6q               Successfully assigned hh/map-parts-2-6md6q to hh-control-plane
+49s         Normal    Scheduled               pod/mapreduce-tuned-bw5hn           Successfully assigned hh/mapreduce-tuned-bw5hn to hh-control-plane
+5m29s       Normal    Scheduled               pod/background-low-dcnjw            Successfully assigned hh/background-low-dcnjw to hh-control-plane
+10m         Normal    Scheduled               pod/s3-upload-8tmh8                 Successfully assigned hh/s3-upload-8tmh8 to hh-control-plane
+21m         Normal    Scheduled               pod/mapreduce-tuned-dbkp4           Successfully assigned hh/mapreduce-tuned-dbkp4 to hh-control-plane
+7m          Normal    Scheduled               pod/map-parts-1-p8fcq               Successfully assigned hh/map-parts-1-p8fcq to hh-control-plane
+7m29s       Normal    Scheduled               pod/map-parts-5-4ltqp               Successfully assigned hh/map-parts-5-4ltqp to hh-control-plane
+7m38s       Normal    Scheduled               pod/map-parts-1-mf9kz               Successfully assigned hh/map-parts-1-mf9kz to hh-control-plane
+3m41s       Normal    Scheduled               pod/fetch                           Successfully assigned hh/fetch to hh-control-plane
+7m28s       Normal    Scheduled               pod/map-parts-7-bsdzg               Successfully assigned hh/map-parts-7-bsdzg to hh-control-plane
+7m          Normal    Scheduled               pod/map-parts-0-hqs9x               Successfully assigned hh/map-parts-0-hqs9x to hh-control-plane
+6m53s       Normal    Scheduled               pod/map-parts-5-57lvt               Successfully assigned hh/map-parts-5-57lvt to hh-control-plane
+6m1s        Normal    Scheduled               pod/map-cpu-wait-0-m42bm            Successfully assigned hh/map-cpu-wait-0-m42bm to hh-control-plane
+30m         Normal    Scheduled               pod/mapreduce-measure-h88zg         Successfully assigned hh/mapreduce-measure-h88zg to hh-control-plane
+22m         Normal    Scheduled               pod/mapreduce-oom-qklwr             Successfully assigned hh/mapreduce-oom-qklwr to hh-control-plane
+6m53s       Normal    Scheduled               pod/map-parts-6-wvhhl               Successfully assigned hh/map-parts-6-wvhhl to hh-control-plane
+6m1s        Normal    Scheduled               pod/map-cpu-wait-1-nz254            Successfully assigned hh/map-cpu-wait-1-nz254 to hh-control-plane
+7m38s       Normal    Scheduled               pod/map-parts-0-crw6f               Successfully assigned hh/map-parts-0-crw6f to hh-control-plane
+6m35s       Normal    Scheduled               pod/reduce-ntfr7                    Successfully assigned hh/reduce-ntfr7 to hh-control-plane
+19m         Normal    Scheduled               pod/rustfs-7486f4cfbc-pr2vg         Successfully assigned hh/rustfs-7486f4cfbc-pr2vg to hh-control-plane
+5m23s       Normal    Scheduled               pod/urgent-high-z9kvj               Successfully assigned hh/urgent-high-z9kvj to hh-control-plane
+6m1s        Warning   FailedScheduling        pod/map-cpu-wait-2-49m62            0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+31m         Normal    Scheduled               pod/mapreduce-oom-scx77             Successfully assigned hh/mapreduce-oom-scx77 to hh-control-plane
+32m         Normal    Scheduled               pod/dnstest                         Successfully assigned hh/dnstest to hh-control-plane
+32m         Normal    Started                 pod/dnstest                         Container started
+32m         Normal    Pulled                  pod/dnstest                         Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+32m         Normal    Created                 pod/dnstest                         Container created
+31m         Normal    SuccessfulCreate        job/mapreduce-oom                   Created pod: mapreduce-oom-scx77
+31m         Normal    Started                 pod/mapreduce-oom-scx77             Container started
+31m         Normal    Pulled                  pod/mapreduce-oom-scx77             Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+31m         Normal    Created                 pod/mapreduce-oom-scx77             Container created
+30m         Warning   BackoffLimitExceeded    job/mapreduce-oom                   Job has reached the specified backoff limit
+30m         Normal    Pulled                  pod/mapreduce-measure-h88zg         Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+30m         Normal    Created                 pod/mapreduce-measure-h88zg         Container created
+30m         Normal    Started                 pod/mapreduce-measure-h88zg         Container started
+30m         Normal    SuccessfulCreate        job/mapreduce-measure               Created pod: mapreduce-measure-h88zg
+30m         Warning   BackoffLimitExceeded    job/mapreduce-measure               Job has reached the specified backoff limit
+22m         Normal    Started                 pod/mapreduce-oom-qklwr             Container started
+22m         Normal    SuccessfulCreate        job/mapreduce-oom                   Created pod: mapreduce-oom-qklwr
+22m         Normal    Created                 pod/mapreduce-oom-qklwr             Container created
+22m         Normal    Pulled                  pod/mapreduce-oom-qklwr             Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+22m         Warning   BackoffLimitExceeded    job/mapreduce-oom                   Job has reached the specified backoff limit
+22m         Normal    SuccessfulCreate        job/mapreduce-measure               Created pod: mapreduce-measure-zfhjq
+22m         Normal    Started                 pod/mapreduce-measure-zfhjq         Container started
+22m         Normal    Created                 pod/mapreduce-measure-zfhjq         Container created
+22m         Normal    Pulled                  pod/mapreduce-measure-zfhjq         Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+21m         Normal    Completed               job/mapreduce-measure               Job completed
+21m         Normal    SuccessfulCreate        job/mapreduce-tuned                 Created pod: mapreduce-tuned-dbkp4
+21m         Normal    Started                 pod/mapreduce-tuned-dbkp4           Container started
+21m         Normal    Created                 pod/mapreduce-tuned-dbkp4           Container created
+21m         Normal    Pulled                  pod/mapreduce-tuned-dbkp4           Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+21m         Normal    Completed               job/mapreduce-tuned                 Job completed
+20m         Normal    Pulled                  pod/mapreduce-tuned-4nz7r           Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+20m         Normal    Created                 pod/mapreduce-tuned-4nz7r           Container created
+20m         Normal    Started                 pod/mapreduce-tuned-4nz7r           Container started
+20m         Normal    SuccessfulCreate        job/mapreduce-tuned                 Created pod: mapreduce-tuned-4nz7r
+20m         Normal    Completed               job/mapreduce-tuned                 Job completed
+19m         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-data   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+19m         Normal    ScalingReplicaSet       deployment/rustfs                   Scaled up replica set rustfs-7486f4cfbc from 0 to 1
+19m         Normal    Provisioning            persistentvolumeclaim/rustfs-data   External provisioner is provisioning volume for claim "hh/rustfs-data"
+19m         Normal    WaitForFirstConsumer    persistentvolumeclaim/rustfs-data   waiting for first consumer to be created before binding
+19m         Normal    SuccessfulCreate        replicaset/rustfs-7486f4cfbc        Created pod: rustfs-7486f4cfbc-pr2vg
+19m         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-data   Successfully provisioned volume pvc-f55e8fe4-0eaa-4c9c-9cb2-c107ea306d66
+19m         Normal    Pulling                 pod/rustfs-7486f4cfbc-pr2vg         Pulling image "rustfs/rustfs:1.0.4"
+17m         Normal    Created                 pod/rustfs-7486f4cfbc-pr2vg         Container created
+17m         Normal    Pulled                  pod/rustfs-7486f4cfbc-pr2vg         Successfully pulled image "rustfs/rustfs:1.0.4" in 2m0.871s (2m0.871s including waiting). Image size: 115075740 bytes.
+17m         Warning   Unhealthy               pod/rustfs-7486f4cfbc-pr2vg         Readiness probe failed: dial tcp 10.244.0.12:9000: connect: connection refused
+17m         Normal    Started                 pod/rustfs-7486f4cfbc-pr2vg         Container started
+17m         Normal    SuccessfulCreate        job/s3-upload                       Created pod: s3-upload-jzksl
+17m         Normal    Pulling                 pod/s3-upload-jzksl                 Pulling image "amazon/aws-cli:2.27.0"
+15m         Normal    Created                 pod/s3-upload-jzksl                 Container created
+15m         Normal    Pulled                  pod/s3-upload-jzksl                 Successfully pulled image "amazon/aws-cli:2.27.0" in 1m59.377s (1m59.377s including waiting). Image size: 135699200 bytes.
+15m         Normal    Started                 pod/s3-upload-jzksl                 Container started
+11m         Normal    Completed               job/s3-upload                       Job completed
+10m         Normal    Pulled                  pod/s3-upload-8tmh8                 Container image "amazon/aws-cli:2.27.0" already present on machine and can be accessed by the pod
+10m         Normal    SuccessfulCreate        job/s3-upload                       Created pod: s3-upload-8tmh8
+10m         Normal    Started                 pod/s3-upload-8tmh8                 Container started
+10m         Normal    Created                 pod/s3-upload-8tmh8                 Container created
+7m53s       Normal    Completed               job/s3-upload                       Job completed
+7m38s       Normal    Started                 pod/map-parts-1-mf9kz               Container started
+7m38s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-3-zjhwd
+7m38s       Normal    Created                 pod/map-parts-2-7db6j               Container created
+7m38s       Normal    Started                 pod/map-parts-0-crw6f               Container started
+7m38s       Normal    Created                 pod/map-parts-0-crw6f               Container created
+7m38s       Normal    Created                 pod/map-parts-3-zjhwd               Container created
+7m38s       Normal    Pulled                  pod/map-parts-2-7db6j               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m38s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-0-crw6f
+7m38s       Normal    Created                 pod/map-parts-1-mf9kz               Container created
+7m38s       Normal    Pulled                  pod/map-parts-1-mf9kz               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m38s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-2-7db6j
+7m38s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-1-mf9kz
+7m38s       Normal    Pulled                  pod/map-parts-3-zjhwd               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m38s       Normal    Pulled                  pod/map-parts-0-crw6f               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m37s       Normal    Started                 pod/map-parts-2-7db6j               Container started
+7m37s       Normal    Started                 pod/map-parts-3-zjhwd               Container started
+7m29s       Normal    Pulled                  pod/map-parts-5-4ltqp               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m29s       Normal    Created                 pod/map-parts-5-4ltqp               Container created
+7m29s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-4-494ln
+7m29s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-5-4ltqp
+7m29s       Normal    Pulled                  pod/map-parts-4-494ln               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m29s       Normal    Created                 pod/map-parts-4-494ln               Container created
+7m29s       Normal    Started                 pod/map-parts-4-494ln               Container started
+7m29s       Normal    Started                 pod/map-parts-5-4ltqp               Container started
+7m28s       Normal    Pulled                  pod/map-parts-7-bsdzg               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m28s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-6-rgfb4
+7m28s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-7-bsdzg
+7m28s       Normal    Pulled                  pod/map-parts-6-rgfb4               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m28s       Normal    Created                 pod/map-parts-6-rgfb4               Container created
+7m28s       Normal    Started                 pod/map-parts-6-rgfb4               Container started
+7m28s       Normal    Created                 pod/map-parts-7-bsdzg               Container created
+7m27s       Normal    Started                 pod/map-parts-7-bsdzg               Container started
+7m23s       Normal    Completed               job/map-parts                       Job completed
+7m1s        Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-2-6md6q
+7m1s        Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-3-7zqqc
+7m1s        Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-1-p8fcq
+7m1s        Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-0-hqs9x
+7m          Normal    Created                 pod/map-parts-0-hqs9x               Container created
+7m          Normal    Started                 pod/map-parts-3-7zqqc               Container started
+7m          Normal    Pulled                  pod/map-parts-0-hqs9x               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m          Normal    Started                 pod/map-parts-0-hqs9x               Container started
+7m          Normal    Pulled                  pod/map-parts-1-p8fcq               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m          Normal    Created                 pod/map-parts-1-p8fcq               Container created
+7m          Normal    Started                 pod/map-parts-1-p8fcq               Container started
+7m          Normal    Pulled                  pod/map-parts-2-6md6q               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m          Normal    Created                 pod/map-parts-2-6md6q               Container created
+7m          Normal    Started                 pod/map-parts-2-6md6q               Container started
+7m          Normal    Pulled                  pod/map-parts-3-7zqqc               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+7m          Normal    Created                 pod/map-parts-3-7zqqc               Container created
+6m54s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-6-wvhhl
+6m54s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-5-57lvt
+6m54s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-4-rkxg9
+6m53s       Normal    Started                 pod/map-parts-6-wvhhl               Container started
+6m53s       Normal    Started                 pod/map-parts-4-rkxg9               Container started
+6m53s       Normal    Created                 pod/map-parts-5-57lvt               Container created
+6m53s       Normal    Started                 pod/map-parts-5-57lvt               Container started
+6m53s       Normal    Created                 pod/map-parts-4-rkxg9               Container created
+6m53s       Normal    Pulled                  pod/map-parts-4-rkxg9               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+6m53s       Normal    SuccessfulCreate        job/map-parts                       Created pod: map-parts-7-xhcl9
+6m53s       Normal    Pulled                  pod/map-parts-6-wvhhl               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+6m53s       Normal    Pulled                  pod/map-parts-5-57lvt               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+6m53s       Normal    Created                 pod/map-parts-6-wvhhl               Container created
+6m52s       Normal    Started                 pod/map-parts-7-xhcl9               Container started
+6m52s       Normal    Pulled                  pod/map-parts-7-xhcl9               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+6m52s       Normal    Created                 pod/map-parts-7-xhcl9               Container created
+6m46s       Normal    Completed               job/map-parts                       Job completed
+6m35s       Normal    SuccessfulCreate        job/reduce                          Created pod: reduce-ntfr7
+6m35s       Normal    Started                 pod/reduce-ntfr7                    Container started
+6m35s       Normal    Created                 pod/reduce-ntfr7                    Container created
+6m35s       Normal    Pulled                  pod/reduce-ntfr7                    Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+6m22s       Normal    Completed               job/reduce                          Job completed
+6m1s        Normal    SuccessfulCreate        job/map-cpu-wait                    Created pod: map-cpu-wait-0-m42bm
+6m1s        Normal    Pulled                  pod/map-cpu-wait-0-m42bm            Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+6m1s        Normal    Pulled                  pod/map-cpu-wait-1-nz254            Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+6m1s        Normal    SuccessfulCreate        job/map-cpu-wait                    Created pod: map-cpu-wait-2-49m62
+6m1s        Normal    SuccessfulCreate        job/map-cpu-wait                    Created pod: map-cpu-wait-1-nz254
+6m1s        Normal    Created                 pod/map-cpu-wait-1-nz254            Container created
+6m1s        Normal    Started                 pod/map-cpu-wait-1-nz254            Container started
+6m1s        Normal    Started                 pod/map-cpu-wait-0-m42bm            Container started
+6m1s        Normal    Created                 pod/map-cpu-wait-0-m42bm            Container created
+5m55s       Normal    Started                 pod/map-cpu-wait-2-49m62            Container started
+5m55s       Normal    Created                 pod/map-cpu-wait-2-49m62            Container created
+5m55s       Normal    Pulled                  pod/map-cpu-wait-2-49m62            Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+5m45s       Normal    Completed               job/map-cpu-wait                    Job completed
+5m30s       Normal    SuccessfulCreate        job/background-low                  Created pod: background-low-dcnjw
+5m30s       Normal    SuccessfulCreate        job/background-low                  Created pod: background-low-n6dsh
+5m29s       Normal    Pulled                  pod/background-low-n6dsh            Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+5m29s       Normal    Created                 pod/background-low-dcnjw            Container created
+5m29s       Normal    Created                 pod/background-low-n6dsh            Container created
+5m29s       Normal    SuccessfulCreate        job/urgent-high                     Created pod: urgent-high-z9kvj
+5m29s       Normal    Pulled                  pod/background-low-dcnjw            Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+5m29s       Normal    Started                 pod/background-low-n6dsh            Container started
+5m29s       Normal    Started                 pod/background-low-dcnjw            Container started
+5m28s       Normal    Killing                 pod/background-low-dcnjw            Stopping container background
+5m25s       Normal    Created                 pod/urgent-high-z9kvj               Container created
+5m25s       Normal    Pulled                  pod/urgent-high-z9kvj               Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+5m25s       Normal    Started                 pod/urgent-high-z9kvj               Container started
+5m18s       Normal    SuccessfulCreate        job/background-low                  Created pod: background-low-zz8k8
+5m7s        Normal    Started                 pod/background-low-zz8k8            Container started
+5m7s        Normal    Created                 pod/background-low-zz8k8            Container created
+5m7s        Normal    Pulled                  pod/background-low-zz8k8            Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+5m6s        Normal    Completed               job/urgent-high                     Job completed
+4m32s       Normal    Killing                 pod/background-low-n6dsh            Stopping container background
+4m32s       Normal    Killing                 pod/background-low-zz8k8            Stopping container background
+3m41s       Normal    Pulled                  pod/fetch                           Container image "amazon/aws-cli:2.27.0" already present on machine and can be accessed by the pod
+3m41s       Normal    Created                 pod/fetch                           Container created
+3m41s       Normal    Started                 pod/fetch                           Container started
+50s         Normal    SuccessfulCreate        job/mapreduce-tuned                 Created pod: mapreduce-tuned-bw5hn
+49s         Normal    Pulled                  pod/mapreduce-tuned-bw5hn           Container image "hh-skills:1.0" already present on machine and can be accessed by the pod
+49s         Normal    Started                 pod/mapreduce-tuned-bw5hn           Container started
+49s         Normal    Created                 pod/mapreduce-tuned-bw5hn           Container created
+26s         Normal    Completed               job/mapreduce-tuned                 Job completed

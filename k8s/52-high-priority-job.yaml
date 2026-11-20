@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: urgent-high
+  namespace: hh
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels: {app: urgent-high}
+    spec:
+      priorityClassName: batch-high
+      restartPolicy: Never
+      containers:
+        - name: mapreduce
+          image: hh-skills:1.0
+          imagePullPolicy: IfNotPresent
+          args: ["mapreduce.py", "--workers", "4", "--chunk-mb", "32", "--no-upload"]
+          env:
+            - {name: S3_ENDPOINT, value: "http://s3.hh.svc.cluster.local:9000"}
+          envFrom:
+            - secretRef: {name: s3-credentials}
+          resources:
+            requests: {cpu: "5", memory: 1200Mi}
+            limits:   {cpu: "5", memory: 1200Mi}

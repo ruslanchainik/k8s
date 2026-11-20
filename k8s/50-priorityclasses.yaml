@@ -1,0 +1,15 @@
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: batch-low
+value: 1000
+preemptionPolicy: Never
+description: "Фоновые расчёты, можно вытеснять"
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: batch-high
+value: 100000
+preemptionPolicy: PreemptLowerPriority
+description: "Срочные расчёты, вытесняют фоновые при нехватке ресурсов"

@@ -1,0 +1,68 @@
+﻿PS C:\lab5k8s> kubectl apply -f k8s/11-job-measure.yaml
+job.batch/mapreduce-measure created
+PS C:\lab5k8s> kubectl wait -n hh --for=condition=Complete job/mapreduce-measure --timeout=600s
+job.batch/mapreduce-measure condition met
+PS C:\lab5k8s> kubectl get pods -n hh -l run=measure
+NAME                      READY   STATUS      RESTARTS   AGE
+mapreduce-measure-zfhjq   0/1     Completed   0          16s
+PS C:\lab5k8s> kubectl logs -n hh job/mapreduce-measure | Select-String -NotMatch "^  map "
+[entrypoint] pod=mapreduce-measure-zfhjq скрипт=mapreduce.py аргументы=['--workers', '4', '--chunk-mb', '32'] предел памяти (memory.max)=3072 MiB
+s3://hh-lake/it_vacancies_2024.csv: 847,619,384 байт, сплитов: 26 по 32 МБ, map-воркеров: 4
+Строк: 229,388, вакансий аналитиков: 56,044
+Уникальных: навыков 9,460, пар 162,948, троек 1,159,510
+
+Рост числа сочетаний: вакансия с k навыками даёт k навыков, C(k,2) пар и C(k,3) троек
+       k   вакансий    навыков         пар        троек
+       0     21,546          0           0            0
+       1      1,081      1,081           0            0
+       2      1,931      3,862       1,931            0
+       3      3,613     10,839      10,839        3,613
+     4-6     13,339     66,298     135,748      146,792
+    7-10      9,074     74,647     275,292      600,782
+   11-20      4,908     66,738     434,451    1,811,716
+   21-30        552     14,022     174,726    1,423,921
+   всего     56,044    237,487   1,032,987    3,986,824
+Вхождений: 237,487 -> 1,032,987 -> 3,986,824 (x4.3, x3.9)
+Уникальных: 9,460 -> 162,948 -> 1,159,510 (x17.2, x7.1)
+Результат записан: s3://hh-lake/results/mapreduce/mapreduce_1.csv
+Результат записан: s3://hh-lake/results/mapreduce/mapreduce_2.csv
+Результат записан: s3://hh-lake/results/mapreduce/mapreduce_3.csv
+Результат записан: s3://hh-lake/results/mapreduce/mapreduce_growth.csv
+Время: map 6.33 c, reduce 1.65 c, запись 5.07 c, всего 13.99 c
+
+Топ-10: навыки
+    10863  SQL
+     8337  Аналитическое мышление
+     6516  BPMN
+     6029  Бизнес-анализ
+     5288  Системный анализ
+     5197  Анализ данных
+     4802  UML
+     4518  Разработка технических заданий
+     4457  Работа с большим объемом информации
+     3949  MS Excel
+
+Топ-10: пары навыков
+     3910  BPMN + UML
+     2974  BPMN + SQL
+     2750  Python + SQL
+     2688  SQL + UML
+     2568  Анализ данных + Аналитическое мышление
+     2453  SQL + Системный анализ
+     2285  Аналитическое мышление + Работа с большим объемом информации
+     2263  BPMN + Системный анализ
+     2090  SQL + Аналитическое мышление
+     2078  UML + Системный анализ
+
+Топ-10: тройки навыков
+     2206  BPMN + SQL + UML
+     1720  BPMN + UML + Системный анализ
+     1395  BPMN + REST + UML
+     1270  BPMN + SQL + Системный анализ
+     1241  SQL + UML + Системный анализ
+     1217  REST + SQL + UML
+     1189  BPMN + REST + SQL
+     1026  Анализ данных + Аналитическое мышление + Работа с большим объемом информации
+     1018  REST + SOAP + SQL
+      944  BPMN + UML + Бизнес-анализ
+[entrypoint] код завершения 0, время 14.9 c, ПИК ПАМЯТИ КОНТЕЙНЕРА (memory.peak) = 1000 MiB
