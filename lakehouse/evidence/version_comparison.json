@@ -1,0 +1,32 @@
+[
+  {
+    "stack_size": 1,
+    "stacks": 9460,
+    "medians_at_30": 383,
+    "medians_at_10": 736,
+    "new_medians": 353,
+    "count_changes": 0,
+    "previous_median_changes": 0,
+    "threshold_violations": 0
+  },
+  {
+    "stack_size": 2,
+    "stacks": 162948,
+    "medians_at_30": 2767,
+    "medians_at_10": 7690,
+    "new_medians": 4923,
+    "count_changes": 0,
+    "previous_median_changes": 0,
+    "threshold_violations": 0
+  },
+  {
+    "stack_size": 3,
+    "stacks": 1159510,
+    "medians_at_30": 11122,
+    "medians_at_10": 31212,
+    "new_medians": 20090,
+    "count_changes": 0,
+    "previous_median_changes": 0,
+    "threshold_violations": 0
+  }
+]

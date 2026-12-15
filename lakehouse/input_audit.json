@@ -1,0 +1,424 @@
+{
+  "method": "Independent Python CSV audit. No Spark or Iceberg execution.",
+  "bronze_input_rows": 229388,
+  "roles": {
+    "Системный аналитик": 10609,
+    "Аналитик": 30112,
+    "Бизнес-аналитик": 8232,
+    "BI-аналитик, аналитик данных": 3969,
+    "Продуктовый аналитик": 1685,
+    "Руководитель отдела аналитики": 1437
+  },
+  "months": {
+    "2024-02": 5839,
+    "2024-09": 8088,
+    "2024-03": 8752,
+    "2024-08": 12310,
+    "2023-12": 3020,
+    "2024-05": 3708,
+    "2024-01": 2739,
+    "2024-07": 6194,
+    "2024-06": 2702,
+    "2024-04": 2692
+  },
+  "quality": {
+    "valid_salary": 19277,
+    "currency_and_gross": 18,
+    "invalid_salary_kept_as_null": 43,
+    "salary_range": 25
+  },
+  "top10": {
+    "1": [
+      {
+        "rank": 1,
+        "stack": [
+          "SQL"
+        ],
+        "vacancy_count": 10863,
+        "hw3_count": 10863,
+        "match": true,
+        "salary_count": 2726,
+        "median_at_30": "130500.00"
+      },
+      {
+        "rank": 2,
+        "stack": [
+          "Аналитическое мышление"
+        ],
+        "vacancy_count": 8337,
+        "hw3_count": 8337,
+        "match": true,
+        "salary_count": 4123,
+        "median_at_30": "80000.00"
+      },
+      {
+        "rank": 3,
+        "stack": [
+          "BPMN"
+        ],
+        "vacancy_count": 6516,
+        "hw3_count": 6516,
+        "match": true,
+        "salary_count": 1733,
+        "median_at_30": "150000.00"
+      },
+      {
+        "rank": 4,
+        "stack": [
+          "Бизнес-анализ"
+        ],
+        "vacancy_count": 6029,
+        "hw3_count": 6029,
+        "match": true,
+        "salary_count": 2230,
+        "median_at_30": "110000.00"
+      },
+      {
+        "rank": 5,
+        "stack": [
+          "Системный анализ"
+        ],
+        "vacancy_count": 5288,
+        "hw3_count": 5288,
+        "match": true,
+        "salary_count": 1695,
+        "median_at_30": "150000.00"
+      },
+      {
+        "rank": 6,
+        "stack": [
+          "Анализ данных"
+        ],
+        "vacancy_count": 5197,
+        "hw3_count": 5197,
+        "match": true,
+        "salary_count": 2447,
+        "median_at_30": "80000.00"
+      },
+      {
+        "rank": 7,
+        "stack": [
+          "UML"
+        ],
+        "vacancy_count": 4802,
+        "hw3_count": 4802,
+        "match": true,
+        "salary_count": 1230,
+        "median_at_30": "175000.00"
+      },
+      {
+        "rank": 8,
+        "stack": [
+          "Разработка технических заданий"
+        ],
+        "vacancy_count": 4518,
+        "hw3_count": 4518,
+        "match": true,
+        "salary_count": 1861,
+        "median_at_30": "140000.00"
+      },
+      {
+        "rank": 9,
+        "stack": [
+          "Работа с большим объемом информации"
+        ],
+        "vacancy_count": 4457,
+        "hw3_count": 4457,
+        "match": true,
+        "salary_count": 2428,
+        "median_at_30": "70000.00"
+      },
+      {
+        "rank": 10,
+        "stack": [
+          "MS Excel"
+        ],
+        "vacancy_count": 3949,
+        "hw3_count": 3949,
+        "match": true,
+        "salary_count": 1752,
+        "median_at_30": "70000.00"
+      }
+    ],
+    "2": [
+      {
+        "rank": 1,
+        "stack": [
+          "BPMN",
+          "UML"
+        ],
+        "vacancy_count": 3910,
+        "hw3_count": 3910,
+        "match": true,
+        "salary_count": 967,
+        "median_at_30": "170000.00"
+      },
+      {
+        "rank": 2,
+        "stack": [
+          "BPMN",
+          "SQL"
+        ],
+        "vacancy_count": 2974,
+        "hw3_count": 2974,
+        "match": true,
+        "salary_count": 756,
+        "median_at_30": "170000.00"
+      },
+      {
+        "rank": 3,
+        "stack": [
+          "Python",
+          "SQL"
+        ],
+        "vacancy_count": 2750,
+        "hw3_count": 2750,
+        "match": true,
+        "salary_count": 688,
+        "median_at_30": "105000.00"
+      },
+      {
+        "rank": 4,
+        "stack": [
+          "SQL",
+          "UML"
+        ],
+        "vacancy_count": 2688,
+        "hw3_count": 2688,
+        "match": true,
+        "salary_count": 712,
+        "median_at_30": "175000.00"
+      },
+      {
+        "rank": 5,
+        "stack": [
+          "Анализ данных",
+          "Аналитическое мышление"
+        ],
+        "vacancy_count": 2568,
+        "hw3_count": 2568,
+        "match": true,
+        "salary_count": 1355,
+        "median_at_30": "76125.00"
+      },
+      {
+        "rank": 6,
+        "stack": [
+          "SQL",
+          "Системный анализ"
+        ],
+        "vacancy_count": 2453,
+        "hw3_count": 2453,
+        "match": true,
+        "salary_count": 715,
+        "median_at_30": "150000.00"
+      },
+      {
+        "rank": 7,
+        "stack": [
+          "Аналитическое мышление",
+          "Работа с большим объемом информации"
+        ],
+        "vacancy_count": 2285,
+        "hw3_count": 2285,
+        "match": true,
+        "salary_count": 1302,
+        "median_at_30": "70000.00"
+      },
+      {
+        "rank": 8,
+        "stack": [
+          "BPMN",
+          "Системный анализ"
+        ],
+        "vacancy_count": 2263,
+        "hw3_count": 2263,
+        "match": true,
+        "salary_count": 657,
+        "median_at_30": "150000.00"
+      },
+      {
+        "rank": 9,
+        "stack": [
+          "SQL",
+          "Аналитическое мышление"
+        ],
+        "vacancy_count": 2090,
+        "hw3_count": 2090,
+        "match": true,
+        "salary_count": 804,
+        "median_at_30": "87650.00"
+      },
+      {
+        "rank": 10,
+        "stack": [
+          "UML",
+          "Системный анализ"
+        ],
+        "vacancy_count": 2078,
+        "hw3_count": 2078,
+        "match": true,
+        "salary_count": 599,
+        "median_at_30": "165300.00"
+      }
+    ],
+    "3": [
+      {
+        "rank": 1,
+        "stack": [
+          "BPMN",
+          "SQL",
+          "UML"
+        ],
+        "vacancy_count": 2206,
+        "hw3_count": 2206,
+        "match": true,
+        "salary_count": 571,
+        "median_at_30": "191400.00"
+      },
+      {
+        "rank": 2,
+        "stack": [
+          "BPMN",
+          "UML",
+          "Системный анализ"
+        ],
+        "vacancy_count": 1720,
+        "hw3_count": 1720,
+        "match": true,
+        "salary_count": 482,
+        "median_at_30": "169825.00"
+      },
+      {
+        "rank": 3,
+        "stack": [
+          "BPMN",
+          "REST",
+          "UML"
+        ],
+        "vacancy_count": 1395,
+        "hw3_count": 1395,
+        "match": true,
+        "salary_count": 370,
+        "median_at_30": "200000.00"
+      },
+      {
+        "rank": 4,
+        "stack": [
+          "BPMN",
+          "SQL",
+          "Системный анализ"
+        ],
+        "vacancy_count": 1270,
+        "hw3_count": 1270,
+        "match": true,
+        "salary_count": 371,
+        "median_at_30": "160950.00"
+      },
+      {
+        "rank": 5,
+        "stack": [
+          "SQL",
+          "UML",
+          "Системный анализ"
+        ],
+        "vacancy_count": 1241,
+        "hw3_count": 1241,
+        "match": true,
+        "salary_count": 386,
+        "median_at_30": "150000.00"
+      },
+      {
+        "rank": 6,
+        "stack": [
+          "REST",
+          "SQL",
+          "UML"
+        ],
+        "vacancy_count": 1217,
+        "hw3_count": 1217,
+        "match": true,
+        "salary_count": 349,
+        "median_at_30": "200000.00"
+      },
+      {
+        "rank": 7,
+        "stack": [
+          "BPMN",
+          "REST",
+          "SQL"
+        ],
+        "vacancy_count": 1189,
+        "hw3_count": 1189,
+        "match": true,
+        "salary_count": 336,
+        "median_at_30": "200000.00"
+      },
+      {
+        "rank": 8,
+        "stack": [
+          "Анализ данных",
+          "Аналитическое мышление",
+          "Работа с большим объемом информации"
+        ],
+        "vacancy_count": 1026,
+        "hw3_count": 1026,
+        "match": true,
+        "salary_count": 584,
+        "median_at_30": "72500.00"
+      },
+      {
+        "rank": 9,
+        "stack": [
+          "REST",
+          "SOAP",
+          "SQL"
+        ],
+        "vacancy_count": 1018,
+        "hw3_count": 1018,
+        "match": true,
+        "salary_count": 262,
+        "median_at_30": "175000.00"
+      },
+      {
+        "rank": 10,
+        "stack": [
+          "BPMN",
+          "UML",
+          "Бизнес-анализ"
+        ],
+        "vacancy_count": 944,
+        "hw3_count": 944,
+        "match": true,
+        "salary_count": 302,
+        "median_at_30": "127500.00"
+      }
+    ]
+  },
+  "versions": [
+    {
+      "stack_size": 1,
+      "stacks": 9460,
+      "medians_at_30": 383,
+      "medians_at_10": 736,
+      "new_medians": 353,
+      "hw3_top10_matches": 10
+    },
+    {
+      "stack_size": 2,
+      "stacks": 162948,
+      "medians_at_30": 2767,
+      "medians_at_10": 7690,
+      "new_medians": 4923,
+      "hw3_top10_matches": 10
+    },
+    {
+      "stack_size": 3,
+      "stacks": 1159510,
+      "medians_at_30": 11122,
+      "medians_at_10": 31212,
+      "new_medians": 20090,
+      "hw3_top10_matches": 10
+    }
+  ]
+}

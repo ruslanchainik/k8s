@@ -1,4 +1,5 @@
 data/
+.venv-lakehouse-win/
 __pycache__/
 *.pyc
 report/*.aux

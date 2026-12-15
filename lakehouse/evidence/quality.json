@@ -1,0 +1,11 @@
+{
+  "segment_rows": 56044,
+  "failed_required_fields": 0,
+  "failed_publication_date": 0,
+  "failed_normalized_skills": 0,
+  "failed_valid_bounds": 0,
+  "failed_currency_and_gross": 18,
+  "failed_salary_range": 25,
+  "invalid_salary_kept_as_null": 43,
+  "duplicate_identities": 0
+}

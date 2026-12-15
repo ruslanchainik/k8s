@@ -1,0 +1,73 @@
+{
+  "silver_rows": {
+    "sql": "SELECT count(*) AS rows FROM lake.silver.analyst_vacancies",
+    "rows": [
+      {
+        "rows": 56044
+      }
+    ]
+  },
+  "hw3": {
+    "sql": "SELECT stack_size, count(*) AS stacks, count(median_salary_net_rub) AS medians FROM lake.gold.skill_salaries VERSION AS OF 'hw3' GROUP BY stack_size ORDER BY stack_size",
+    "rows": [
+      {
+        "stack_size": 1,
+        "stacks": 9460,
+        "medians": 383
+      },
+      {
+        "stack_size": 2,
+        "stacks": 162948,
+        "medians": 2767
+      },
+      {
+        "stack_size": 3,
+        "stacks": 1159510,
+        "medians": 11122
+      }
+    ]
+  },
+  "current": {
+    "sql": "SELECT stack_size, count(*) AS stacks, count(median_salary_net_rub) AS medians FROM lake.gold.skill_salaries GROUP BY stack_size ORDER BY stack_size",
+    "rows": [
+      {
+        "stack_size": 1,
+        "stacks": 9460,
+        "medians": 736
+      },
+      {
+        "stack_size": 2,
+        "stacks": 162948,
+        "medians": 7690
+      },
+      {
+        "stack_size": 3,
+        "stacks": 1159510,
+        "medians": 31212
+      }
+    ]
+  },
+  "snapshots": {
+    "sql": "SELECT snapshot_id, parent_id, operation, committed_at FROM lake.gold.skill_salaries.snapshots ORDER BY committed_at",
+    "rows": [
+      {
+        "snapshot_id": 4012425438688379577,
+        "parent_id": null,
+        "operation": "append",
+        "committed_at": "2026-12-15 19:14:49.108000"
+      },
+      {
+        "snapshot_id": 4426996955113010853,
+        "parent_id": 4012425438688379577,
+        "operation": "delete",
+        "committed_at": "2026-12-15 19:14:54.514000"
+      },
+      {
+        "snapshot_id": 7750163374795366807,
+        "parent_id": 4426996955113010853,
+        "operation": "append",
+        "committed_at": "2026-12-15 19:14:55.653000"
+      }
+    ]
+  }
+}

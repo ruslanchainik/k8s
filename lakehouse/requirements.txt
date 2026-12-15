@@ -1,0 +1,5 @@
+pyspark==4.0.1
+pyiceberg[pyarrow,pyiceberg-core,sql-sqlite]==0.10.0
+pyarrow==20.0.0
+pandas==2.2.3
+fsspec>=2024.6

@@ -1,0 +1,28 @@
+{
+  "rows": 229388,
+  "string_columns": [
+    "source",
+    "vacancy_id",
+    "status",
+    "snapshot_date",
+    "published_at",
+    "area",
+    "employer_id",
+    "employer_inn",
+    "employer_ogrn",
+    "employer_name",
+    "name",
+    "role",
+    "sphere",
+    "salary_from",
+    "salary_to",
+    "currency",
+    "gross",
+    "experience",
+    "schedule",
+    "employment",
+    "key_skills",
+    "description",
+    "url"
+  ]
+}

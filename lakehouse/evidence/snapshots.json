@@ -1,0 +1,191 @@
+{
+  "hw3_snapshot_id": 4012425438688379577,
+  "current_snapshot_id": 7750163374795366807,
+  "snapshots": [
+    {
+      "committed_at": "2026-12-15 16:14:49.108000",
+      "snapshot_id": 4012425438688379577,
+      "parent_id": null,
+      "operation": "append",
+      "manifest_list": "file:///C:/lab5k8s/data/lakehouse-handoff/warehouse/gold/skill_salaries/metadata/snap-4012425438688379577-0-bcfa8e90-db56-4a5b-be01-06837c480fc6.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "8013324"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "1331918"
+        ],
+        [
+          "min-salary-count",
+          "30"
+        ],
+        [
+          "total-data-files",
+          "1"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "1331918"
+        ],
+        [
+          "total-files-size",
+          "8013324"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-15 16:14:54.514000",
+      "snapshot_id": 4426996955113010853,
+      "parent_id": 4012425438688379577,
+      "operation": "delete",
+      "manifest_list": "file:///C:/lab5k8s/data/lakehouse-handoff/warehouse/gold/skill_salaries/metadata/snap-4426996955113010853-0-0d5a431e-efa3-4fe6-a18d-d960237be300.avro",
+      "summary": [
+        [
+          "removed-files-size",
+          "8013324"
+        ],
+        [
+          "deleted-data-files",
+          "1"
+        ],
+        [
+          "deleted-records",
+          "1331918"
+        ],
+        [
+          "min-salary-count",
+          "10"
+        ],
+        [
+          "total-data-files",
+          "0"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "0"
+        ],
+        [
+          "total-files-size",
+          "0"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    },
+    {
+      "committed_at": "2026-12-15 16:14:55.653000",
+      "snapshot_id": 7750163374795366807,
+      "parent_id": 4426996955113010853,
+      "operation": "append",
+      "manifest_list": "file:///C:/lab5k8s/data/lakehouse-handoff/warehouse/gold/skill_salaries/metadata/snap-7750163374795366807-0-551d9939-7ba2-4e67-b707-ac1883ba9393.avro",
+      "summary": [
+        [
+          "added-files-size",
+          "8078088"
+        ],
+        [
+          "added-data-files",
+          "1"
+        ],
+        [
+          "added-records",
+          "1331918"
+        ],
+        [
+          "min-salary-count",
+          "10"
+        ],
+        [
+          "total-data-files",
+          "1"
+        ],
+        [
+          "total-delete-files",
+          "0"
+        ],
+        [
+          "total-records",
+          "1331918"
+        ],
+        [
+          "total-files-size",
+          "8078088"
+        ],
+        [
+          "total-position-deletes",
+          "0"
+        ],
+        [
+          "total-equality-deletes",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "history": [
+    {
+      "made_current_at": "2026-12-15 16:14:49.108000",
+      "snapshot_id": 4012425438688379577,
+      "parent_id": null,
+      "is_current_ancestor": true
+    },
+    {
+      "made_current_at": "2026-12-15 16:14:54.514000",
+      "snapshot_id": 4426996955113010853,
+      "parent_id": 4012425438688379577,
+      "is_current_ancestor": true
+    },
+    {
+      "made_current_at": "2026-12-15 16:14:55.653000",
+      "snapshot_id": 7750163374795366807,
+      "parent_id": 4426996955113010853,
+      "is_current_ancestor": true
+    }
+  ],
+  "references": [
+    {
+      "name": "main",
+      "type": "BRANCH",
+      "snapshot_id": 7750163374795366807,
+      "max_reference_age_in_ms": null,
+      "min_snapshots_to_keep": null,
+      "max_snapshot_age_in_ms": null
+    },
+    {
+      "name": "hw3",
+      "type": "TAG",
+      "snapshot_id": 4012425438688379577,
+      "max_reference_age_in_ms": null,
+      "min_snapshots_to_keep": null,
+      "max_snapshot_age_in_ms": null
+    }
+  ]
+}
