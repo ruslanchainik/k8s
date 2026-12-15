@@ -1,0 +1,52 @@
+{
+  "mode": "preflight only; no Kafka execution",
+  "silver_batch": {
+    "rows": 150,
+    "first": {
+      "date": "2024-09-14",
+      "vacancy_id": 107279665
+    },
+    "last": {
+      "date": "2024-09-14",
+      "vacancy_id": 106654408
+    },
+    "unique_vacancy_ids": 150,
+    "unique_descriptions": 150
+  },
+  "backend_http_smoke": [
+    {
+      "grade": "senior",
+      "work_format": "гибрид",
+      "seconds": 1.234
+    },
+    {
+      "grade": "junior",
+      "work_format": "удалённо",
+      "seconds": 1.219
+    },
+    {
+      "grade": "unknown",
+      "work_format": "офис",
+      "seconds": 1.219
+    },
+    {
+      "grade": "lead",
+      "work_format": "не указано",
+      "seconds": 1.219
+    },
+    {
+      "grade": "middle",
+      "work_format": "удалённо",
+      "seconds": 1.203
+    }
+  ],
+  "iceberg_idempotency_fixture": {
+    "sent": 1,
+    "iceberg_rows": 1,
+    "unique_ids": 1,
+    "missing_ids": [],
+    "unexpected_ids": [],
+    "duplicates": 0
+  },
+  "docker_cli_on_path": false
+}

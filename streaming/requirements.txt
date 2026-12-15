@@ -1,0 +1,4 @@
+confluent-kafka==2.12.2
+pyiceberg[pyarrow,sql-sqlite]==0.10.0
+pyarrow==20.0.0
+fsspec>=2024.6

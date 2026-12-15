@@ -1,0 +1,178 @@
+127.0.0.1 - - [15/Dec/2026 20:38:46] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:38:56] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:38:58] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:38:59] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:00] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:01] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:02] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:04] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:05] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:06] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:07] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:08] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:10] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:11] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:12] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:13] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:15] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:16] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:17] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:18] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:19] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:21] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:22] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:23] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:24] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:26] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:27] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:28] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:29] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:30] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:32] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:33] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:34] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:35] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:37] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:38] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:39] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:40] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:41] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:43] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:44] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:45] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:46] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:47] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:49] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:50] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:51] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:52] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:54] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:55] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:56] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:57] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:39:58] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:00] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:01] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:02] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:03] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:04] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:06] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:07] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:08] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:09] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:11] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:12] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:13] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:14] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:15] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:17] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:18] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:19] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:20] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:21] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:23] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:24] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:25] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:26] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:28] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:29] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:40:30] "POST /classify HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 51832)
+Traceback (most recent call last):
+  File "C:\Users\Руслан\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 692, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\Руслан\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "C:\Users\Руслан\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 761, in __init__
+    self.handle()
+  File "C:\Users\Руслан\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+    self.handle_one_request()
+  File "C:\Users\Руслан\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\lab5k8s\streaming\pipeline.py", line 122, in do_POST
+    self.respond(200, result)
+  File "C:\lab5k8s\streaming\pipeline.py", line 129, in respond
+    self.end_headers()
+  File "C:\Users\Руслан\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+    self.flush_headers()
+  File "C:\Users\Руслан\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+    self.wfile.write(b"".join(self._headers_buffer))
+  File "C:\Users\Руслан\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 840, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] Удаленный хост принудительно разорвал существующее подключение
+----------------------------------------
+127.0.0.1 - - [15/Dec/2026 20:47:16] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:27] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:28] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:29] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:30] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:31] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:33] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:34] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:35] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:36] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:38] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:39] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:40] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:41] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:42] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:44] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:45] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:46] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:47] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:48] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:50] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:51] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:52] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:53] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:55] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:56] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:57] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:58] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:47:59] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:01] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:02] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:03] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:04] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:05] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:07] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:08] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:09] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:10] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:11] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:13] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:14] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:15] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:16] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:18] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:19] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:20] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:21] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:22] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:24] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:25] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:26] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:27] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:28] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:30] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:31] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:32] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:33] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:35] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:36] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:37] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:38] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:39] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:41] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:42] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:43] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:44] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:45] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:47] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:48] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:49] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:50] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:52] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:53] "POST /classify HTTP/1.1" 200 -
+127.0.0.1 - - [15/Dec/2026 20:48:54] "POST /classify HTTP/1.1" 200 -

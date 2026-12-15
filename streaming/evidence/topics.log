@@ -1,0 +1,4 @@
+Topic: vacancies	TopicId: xYjyiSuQSTWcRvlTU8oHfA	PartitionCount: 1	ReplicationFactor: 1	Configs: min.insync.replicas=1
+	Topic: vacancies	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr:
+Topic: answers	TopicId: 80b9eeEfR3-B0We0TNlHGw	PartitionCount: 1	ReplicationFactor: 1	Configs: min.insync.replicas=1
+	Topic: answers	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr:

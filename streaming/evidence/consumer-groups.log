@@ -1,0 +1,215 @@
+
+2026-12-15T17:38:59.138+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          2               150             148             rdkafka-fe495692-6fb0-4566-834a-0b8ec7beebce /172.24.0.1     rdkafka
+
+2026-12-15T17:39:01.315+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          4               4               0               rdkafka-9a0462a3-e462-496e-9a4d-d200859fa536 /172.24.0.1     rdkafka
+
+2026-12-15T17:39:13.917+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          14              150             136             rdkafka-fe495692-6fb0-4566-834a-0b8ec7beebce /172.24.0.1     rdkafka
+
+2026-12-15T17:39:17.559+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          17              17              0               rdkafka-9a0462a3-e462-496e-9a4d-d200859fa536 /172.24.0.1     rdkafka
+
+2026-12-15T17:39:29.917+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          27              150             123             rdkafka-fe495692-6fb0-4566-834a-0b8ec7beebce /172.24.0.1     rdkafka
+
+2026-12-15T17:39:32.128+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          29              29              0               rdkafka-9a0462a3-e462-496e-9a4d-d200859fa536 /172.24.0.1     rdkafka
+
+2026-12-15T17:39:44.398+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          39              150             111             rdkafka-fe495692-6fb0-4566-834a-0b8ec7beebce /172.24.0.1     rdkafka
+
+2026-12-15T17:39:46.537+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          41              41              0               rdkafka-9a0462a3-e462-496e-9a4d-d200859fa536 /172.24.0.1     rdkafka
+
+2026-12-15T17:39:58.748+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          51              150             99              rdkafka-fe495692-6fb0-4566-834a-0b8ec7beebce /172.24.0.1     rdkafka
+
+2026-12-15T17:40:01.036+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          53              53              0               rdkafka-9a0462a3-e462-496e-9a4d-d200859fa536 /172.24.0.1     rdkafka
+
+2026-12-15T17:40:13.248+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          63              150             87              rdkafka-fe495692-6fb0-4566-834a-0b8ec7beebce /172.24.0.1     rdkafka
+
+2026-12-15T17:40:15.358+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          65              65              0               rdkafka-9a0462a3-e462-496e-9a4d-d200859fa536 /172.24.0.1     rdkafka
+
+2026-12-15T17:40:27.537+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          75              150             75              rdkafka-fe495692-6fb0-4566-834a-0b8ec7beebce /172.24.0.1     rdkafka
+
+2026-12-15T17:40:29.717+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          76              77              1               rdkafka-9a0462a3-e462-496e-9a4d-d200859fa536 /172.24.0.1     rdkafka
+
+2026-12-15T17:40:32.137+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          77              150             73              rdkafka-fe495692-6fb0-4566-834a-0b8ec7beebce /172.24.0.1     rdkafka
+
+2026-12-15T17:40:34.287+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          77              77              0               rdkafka-9a0462a3-e462-496e-9a4d-d200859fa536 /172.24.0.1     rdkafka
+
+2026-12-15T17:42:41.467+00:00 vacancy-decisions-hw7
+service "kafka" is not running
+
+2026-12-15T17:42:42.114+00:00 vacancy-iceberg-hw7
+service "kafka" is not running
+
+2026-12-15T17:47:14.608+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          77              150             73              -               -               -
+
+Consumer group 'vacancy-decisions-hw7' has no active members.
+
+2026-12-15T17:47:20.617+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          77              150             73              -               -               -
+
+Consumer group 'vacancy-decisions-hw7' has no active members.
+
+2026-12-15T17:47:24.349+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          77              77              0               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:47:29.080+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          79              150             71              rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:47:31.701+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          81              81              0               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:47:38.826+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          87              150             63              rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:47:40.996+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          88              89              1               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:47:48.146+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          95              150             55              rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:47:50.311+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          96              96              0               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:47:57.687+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          102             150             48              rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:00.296+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          104             105             1               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:07.600+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          111             150             39              rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:09.696+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          112             112             0               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:16.849+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          118             150             32              rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:18.967+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          120             120             0               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:26.236+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          126             150             24              rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:28.489+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          127             128             1               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:35.620+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          134             150             16              rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:37.948+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          135             136             1               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:45.026+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          141             150             9               rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:47.166+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          143             143             0               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:54.386+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          149             150             1               rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:48:56.596+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          150             150             0               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka
+
+2026-12-15T17:49:04.186+00:00 vacancy-decisions-hw7
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-decisions-hw7 vacancies       0          150             150             0               rdkafka-f2041443-d79f-4c90-8805-24ab8806c0c0 /172.24.0.1     rdkafka
+
+2026-12-15T17:49:06.336+00:00 vacancy-iceberg-hw7
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+vacancy-iceberg-hw7 answers         0          150             150             0               rdkafka-c961f9e6-a2a8-43bb-9046-74b5bb0abfd4 /172.24.0.1     rdkafka

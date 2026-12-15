@@ -1,0 +1,20 @@
+{
+  "sent": 150,
+  "iceberg_rows": 150,
+  "unique_ids": 150,
+  "missing_ids": [],
+  "unexpected_ids": [],
+  "duplicates": 0,
+  "model": "regex-ru-en-v1",
+  "delay_seconds": 1.2,
+  "pause_seconds": 410.06,
+  "vacancies_per_active_minute": 47.66,
+  "stopped_offset": 77,
+  "first_offset_after_restart": 77,
+  "recovered_broker": true,
+  "decision_lag_at_stop": 73,
+  "final_decision_lag": 0,
+  "final_sink_lag": 0,
+  "final_end_to_end_remaining": 0,
+  "table": "streaming.vacancy_answers"
+}
